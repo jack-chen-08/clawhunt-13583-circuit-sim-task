@@ -146,7 +146,7 @@
 | `evidence/mutants.json` | 7737 | 八个变异体实测记录（期望失败 / 实际失败 / 是否抓住） |
 | `evidence/reference_run.txt` | 3744 | 参考成品 18 条用例实跑日志 |
 | `evidence/sha256sums.txt` | 18025 | 全树指纹清单 |
-| `evidence/variant_run.txt` | 3744 | 等价实现态实跑日志（本轮 alt1 未交付，如实记录） |
+| `evidence/variant_run.txt` | 3744 | 等价实现态实跑日志（alt1 已交付，18/18 通过） |
 | `evidence/screenshots/1280_table.png` | 47363 | 目检与视口截图 |
 | `evidence/screenshots/1280_wave.png` | 22341 | 目检与视口截图 |
 | `evidence/screenshots/1280x800_full.png` | 118069 | 目检与视口截图 |

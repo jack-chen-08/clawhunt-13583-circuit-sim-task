@@ -8,7 +8,7 @@
 bash run.sh          # 构建 → 可复算校验 → 18 条 Playwright 用例 → 指纹清单，末行 RESULT: PASS
 ```
 
-需要 `python3`（≥3.10）与包内 `03_reference/node_modules`（已随包附带，离线可跑）；Playwright chromium 缓存在 `$HOME/.cache/ms-playwright`，脚本会自动把 `HOME` 指到有缓存的那个（本机为 `/home/ubuntuuser`）。分项复跑见第三节。
+需要 `python3`（≥3.10）与 `03_reference/node_modules`（体积原因不入仓：`cd 03_reference && npm ci` 可装回；离线镜像可用 npm 缓存）；Playwright chromium 缓存在 `$HOME/.cache/ms-playwright`，脚本会自动把 `HOME` 指到有缓存的那个（本机为 `/home/ubuntuuser`）。分项复跑见第三节。
 
 ## 二、目录树
 
@@ -31,8 +31,8 @@ bash run.sh          # 构建 → 可复算校验 → 18 条 Playwright 用例 �
 ├── 03_reference/                   参考成品（Vite + TypeScript，五层结构）
 │   ├── src/  tests/  tools/        实现、18 条 Playwright 用例、oracle.py / 三个检查器
 │   ├── baseline/circuit_baseline.json  数值基线（cases/sweep/rlc/kcl/meta）
-│   ├── dist/                       构建产物
-│   └── alt1/                       **等价实现：本轮未交付（空目录）**
+│   ├── dist/                       构建产物（`dist/` 与 `node_modules/` 不入仓，`.gitignore` 已列；`npm ci && npx vite build` 可重建）
+│   └── alt1/                       等价实现（4 文件纯静态：index.html + js/solver.js + js/app.js + css/style.css）
 ├── 04_rubric/                      20 条 rubric（视觉 6 / 功能 10 / 定量 4）
 ├── 05_license/                     授权说明、依赖许可证清单、licenses/ 原文
 ├── docs/                           RUBRIC / REQUIREMENT_MAP / BLOCKING_CRITERIA / 素材说明
@@ -71,7 +71,7 @@ bash run.sh          # 构建 → 可复算校验 → 18 条 Playwright 用例 �
 | 04 rubric 20 条（JSON 与 MD 同源） | 已交付 |
 | 05 授权说明 + 依赖许可证（52 包 / 50 份原文） | 已交付 |
 | evidence 四态矩阵 + 8 变异体 + 确定性校验 + 指纹 | 已交付 |
-| **03_reference/alt1/ 等价实现 + 26 项比对** | **未交付（目录为空，矩阵判 blocked×18），下一轮补** |
+| 03_reference/alt1/ 等价实现 + 26 项比对 | 已交付：`--project=alt1` 18/18 通过，`evidence/alt1_vs_ref.json` 26/26 在容差内 |
 
 ## 六、授权
 

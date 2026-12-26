@@ -1,0 +1,572 @@
+{
+  "schema": "rubric/1.0",
+  "task_id": "13583",
+  "title": "电路仿真 · Visual Coding 物理与工程仿真 · 困难",
+  "generated_by": "scripts/gen_rubric.py",
+  "note": "本文件与 04_rubric/rubric.md、docs/RUBRIC.md、docs/REQUIREMENT_MAP.md、01_requirement/验收口径.md 同源生成，改判据只改生成器。",
+  "counts": {
+    "visual": 6,
+    "functional": 10,
+    "quantitative": 4,
+    "total": 20,
+    "auto": 18,
+    "manual": 2
+  },
+  "items": [
+    {
+      "id": "V1",
+      "dimension": "视觉",
+      "title": "参数面板与画布布局",
+      "method": "1280×800 截图量取元素外框（Playwright 用例 V1 自动版）",
+      "expect": "面板宽 320 像素、主画布 960×540、四条滑块纵向等距 12 像素、无横向滚动条",
+      "pass_condition": "四项数值全部落在容差内（面板 320±1、画布 960×540 精确、滑块间距 12±1.5）",
+      "automated": true,
+      "test": "tests/visual.spec.ts::V1",
+      "requirement_ids": [
+        "R01",
+        "R17"
+      ]
+    },
+    {
+      "id": "V2",
+      "dimension": "视觉",
+      "title": "坐标系与背景网格",
+      "method": "与参考稿 01_仿真台.svg 目检比对，对照截图 evidence/screenshots/1280x800_full.png",
+      "expect": "横轴 0 至 6 毫秒、纵轴 0 至 6 伏、每格 0.5 毫秒 × 1 伏共 12 × 6 格、零电平线标注",
+      "pass_condition": "刻度集合等于 xTicksMs(13 点：0…6 步长 0.5) 与 yTicksV(7 点：0…6 步长 1)，零电平线存在",
+      "automated": false,
+      "test": "目检：evidence/screenshots/1280x800_full.png",
+      "requirement_ids": [
+        "R03"
+      ]
+    },
+    {
+      "id": "V3",
+      "dimension": "视觉",
+      "title": "波形与 τ 标记",
+      "method": "暂停在 τ 交点所在帧，量已走段线宽/未走段虚线/阈值线/交点圆点（Playwright 用例 V3 自动版）",
+      "expect": "已走段 2 像素实线、未走段虚线、63.2% 阈值横线、交点 6 像素圆点并贴 τ 读数",
+      "pass_condition": "已走段线宽 2±0.6 px、未走段 dasharray 非空、阈值线存在、圆点 6±1 px、τ 文本落在 0.99–1.01 ms",
+      "automated": true,
+      "test": "tests/visual.spec.ts::V3",
+      "requirement_ids": [
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "V4",
+      "dimension": "视觉",
+      "title": "KCL 残差曲线",
+      "method": "取默认参数看曲线（Playwright 用例 V4 自动版）",
+      "expect": "残差曲线与 1×10⁻⁹ 参考线同屏，纵轴对数刻度 10⁻¹⁸…10⁻⁸ 并标安培，点数等于采样点数",
+      "pass_condition": "对数刻度 11 档、参考线 1 条且值 1e-9、曲线点数 = 100",
+      "automated": true,
+      "test": "tests/visual.spec.ts::V4",
+      "requirement_ids": [
+        "R12"
+      ]
+    },
+    {
+      "id": "V5",
+      "dimension": "视觉",
+      "title": "768 宽度排布",
+      "method": "768×1024 截图（Playwright 用例 V5 自动版），对照 evidence/screenshots/768x1024_full.png",
+      "expect": "面板堆到画布上方、四条滑块两列排布、无横向滚动条",
+      "pass_condition": "面板 top < 画布 top、R 与 C 同行、L 与 V 同行、scrollWidth ≤ clientWidth + 1",
+      "automated": true,
+      "test": "tests/visual.spec.ts::V5",
+      "requirement_ids": [
+        "R17"
+      ]
+    },
+    {
+      "id": "V6",
+      "dimension": "视觉",
+      "title": "误差表视觉",
+      "method": "与参考稿 02_波形与误差表.svg 目检比对，对照截图 evidence/screenshots/1280x800_full.png",
+      "expect": "表头三行说明齐全、超阈行标红、表末有失败计数位",
+      "pass_condition": "三行说明（步长/积分方法/τ 阈值）齐、阈值 0.1%、失败计数位显示 0",
+      "automated": false,
+      "test": "目检：evidence/screenshots/1280x800_full.png",
+      "requirement_ids": [
+        "R19"
+      ]
+    },
+    {
+      "id": "F1",
+      "dimension": "功能",
+      "title": "四参数即时重算",
+      "method": "依次改电阻、电容、电感、源电压，量同步重算耗时（Playwright 用例 F1）",
+      "expect": "读数与波形在 100 毫秒内更新，四条滑块互不串值",
+      "pass_condition": "单次重算 < 100 ms、改 R 后 c/l/v 不变、τ 读数 = 1.500 ms 与 0.750 ms",
+      "automated": true,
+      "test": "tests/functional.spec.ts::F1",
+      "requirement_ids": [
+        "R02"
+      ]
+    },
+    {
+      "id": "F2",
+      "dimension": "功能",
+      "title": "时间缩放不改 dt",
+      "method": "同参数分别跑 0.25×/0.5×/1×/2×，比对采样序列（Playwright 用例 F2）",
+      "expect": "两条采样序列逐点全等（时间戳、节点电压与支路电流 3 列），帧数成反比、总步数 2400 不变",
+      "pass_condition": "dt = 2.5e-6 不变、四档 samples JSON 逐字相等、steps = 2400、f(1×)/f(2×) ∈ (1.8, 2.2)",
+      "automated": true,
+      "test": "tests/functional.spec.ts::F2",
+      "requirement_ids": [
+        "R08",
+        "R13"
+      ]
+    },
+    {
+      "id": "F3",
+      "dimension": "功能",
+      "title": "播放、暂停、重置、单步",
+      "method": "逐个点按钮（Playwright 用例 F3）",
+      "expect": "单步一次前进 24 步、暂停期间步数不增、重置后时间归零而参数不变",
+      "pass_condition": "步数 0→24/2400、playedIndex 暂停后两次读数相等、重置后 r_ohm 仍为 1200",
+      "automated": true,
+      "test": "tests/functional.spec.ts::F3",
+      "requirement_ids": [
+        "R07",
+        "R08"
+      ]
+    },
+    {
+      "id": "F4",
+      "dimension": "功能",
+      "title": "τ 拟合与节点电压",
+      "method": "与闭式解比对（Playwright 用例 F4）",
+      "expect": "节点电压与支路电流相对误差 ≤1×10⁻⁴、τ 拟合相对误差 ≤1×10⁻³，页面读数与内部值一致",
+      "pass_condition": "12 行 maxRel ≤ 1e-4 且 KCL 残差 ≤ 1e-9、|τ_fit−τ|/τ ≤ 1e-3、最近步点值 > 0.00101、读数 1.000 ms/5.000 V/3.160 V/5.000 mA",
+      "automated": true,
+      "test": "tests/functional.spec.ts::F4",
+      "requirement_ids": [
+        "R06",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "F5",
+      "dimension": "功能",
+      "title": "积分方法开关与阶梯振铃",
+      "method": "梯形法与后向欧拉各跑四档步长（Playwright 用例 F5）",
+      "expect": "梯形法观测阶落在 1.8 至 2.2、后向欧拉落在 0.8 至 1.2，切换方法后波形无非物理振铃",
+      "pass_condition": "trap 三档 order ∈ (1.8, 2.2)、be 三档 order ∈ (0.8, 1.2)、末档 trap 误差 < be 误差/5、切 be 后 100 点单调不降",
+      "automated": true,
+      "test": "tests/functional.spec.ts::F5",
+      "requirement_ids": [
+        "R11"
+      ]
+    },
+    {
+      "id": "F6",
+      "dimension": "功能",
+      "title": "激励与固定种子",
+      "method": "同种子跑两次、再换种子跑一次（Playwright 用例 F6）",
+      "expect": "同种子 100 点序列逐点一致，换种子结果不同；step/pulse/pl 三种激励可切换并可导出读回",
+      "pass_condition": "seed = 20261224、两次 100 点序列逐字相等、换种子不同、末点 step>4.5 / pulse<1.0 / pl 来自 stimulus.csv",
+      "automated": true,
+      "test": "tests/functional.spec.ts::F6",
+      "requirement_ids": [
+        "R14"
+      ]
+    },
+    {
+      "id": "F7",
+      "dimension": "功能",
+      "title": "地址栏五参数可分享",
+      "method": "改参数后复制链接新开页（Playwright 用例 F7）",
+      "expect": "5 个参数（r/c/l/v/scale）回填、画面一致；缺省回默认，非法值给提示",
+      "pass_condition": "?r=1500&c=0.5&l=0&v=4&scale=2 全部回填、改 R 后 URL 含 r=800、新页读数 0.400 ms、非法值 3 条提示且含「不是数字」",
+      "automated": true,
+      "test": "tests/functional.spec.ts::F7",
+      "requirement_ids": [
+        "R15"
+      ]
+    },
+    {
+      "id": "F8",
+      "dimension": "功能",
+      "title": "导出 CSV",
+      "method": "点导出后核对文件（Playwright 用例 F8）",
+      "expect": "六列列序固定、12 行、行数与页面显示一致、行尾 LF、无 BOM",
+      "pass_condition": "表头逐字等于「电阻(Ω),电容(µF),电感(mH),闭式时间常数(ms),拟合时间常数(ms),相对误差」、13 行、无 CR、首字节非 0xEF、逐格与页面一致",
+      "automated": true,
+      "test": "tests/functional.spec.ts::F8",
+      "requirement_ids": [
+        "R16"
+      ]
+    },
+    {
+      "id": "F9",
+      "dimension": "功能",
+      "title": "闭式对照面板",
+      "method": "打开对照面板（Playwright 用例 F9）",
+      "expect": "闭式值、数值、相对误差三列齐全；L = 0 展示三条公式文本，L > 0 标注无闭式 τ 并给出 ζ 与 Mp 公式",
+      "pass_condition": "RC 三行且含 τ / v(6 ms) / v(0)、公式含「τ = R·C」与「exp(−t/τ)」；L>0 时 τ 含「无闭式」、公式含 ζ 与 Mp、行含「超调量」；RL 首行含 L/R",
+      "automated": true,
+      "test": "tests/functional.spec.ts::F9",
+      "requirement_ids": [
+        "R01",
+        "R06",
+        "R11"
+      ]
+    },
+    {
+      "id": "F10",
+      "dimension": "功能",
+      "title": "非法输入与空态",
+      "method": "取 R = 0、C = 0 与 V < 0（Playwright 用例 F10）",
+      "expect": "3 种非法组合各给明确提示并含「时间常数无定义」，不白屏，控制台零报错",
+      "pass_condition": "R=0 整单拒绝且提示含「时间常数无定义」与「未改动」、C=0 提示含「C 必须大于 0」、V<0 提示含「源电压必须大于 0」、空态读数占位符「—」、网格 20 刻度",
+      "automated": true,
+      "test": "tests/functional.spec.ts::F10",
+      "requirement_ids": [
+        "R20"
+      ]
+    },
+    {
+      "id": "Q1",
+      "dimension": "定量",
+      "title": "12 行时间常数误差表",
+      "method": "与 baseline/circuit_baseline.json 逐行比对（Playwright 用例 Q1 + tools/oracle.py --check）",
+      "expect": "每行 τ 相对误差 ≤1×10⁻³，行序与 sweep.csv 一致，失败计数为 0",
+      "pass_condition": "12 行 rel_err ≤ 1e-3（基线最坏 3.4795e-4）、行序同 sweep.csv、失败计数 0",
+      "automated": true,
+      "test": "tests/quantitative.spec.ts::Q1",
+      "requirement_ids": [
+        "R09",
+        "R19"
+      ]
+    },
+    {
+      "id": "Q2",
+      "dimension": "定量",
+      "title": "节点电压与支路电流独立复算",
+      "method": "与 tools/oracle.py 输出比对（oracle 步长 0.25 微秒，比前端细 10 倍）",
+      "expect": "节点电压与支路电流相对误差不超过 0.5%",
+      "pass_condition": "12 个工况 maxRel ≤ 5e-3（实测最坏 1.584e-4）、maxRes ≤ 1e-9",
+      "automated": true,
+      "test": "tests/quantitative.spec.ts::Q2",
+      "requirement_ids": [
+        "R10"
+      ]
+    },
+    {
+      "id": "Q3",
+      "dimension": "定量",
+      "title": "KCL 残差与步长收敛阶",
+      "method": "读采样残差与四档步长误差（Playwright 用例 Q3 + tools/oracle.py --check）",
+      "expect": "全部节点残差 ≤1×10⁻⁹ 安；梯形法观测阶 2.0 ± 0.2；步长加倍误差降到 1/4",
+      "pass_condition": "kcl_max ≤ 1e-9（实测 6.73e-16）、四档 err 比值 ≈4、order ≈2.0、be_order ∈ (0.8,1.2)",
+      "automated": true,
+      "test": "tests/quantitative.spec.ts::Q3",
+      "requirement_ids": [
+        "R12"
+      ]
+    },
+    {
+      "id": "Q4",
+      "dimension": "定量",
+      "title": "性能预算",
+      "method": "本机预构建 preview 下计时（1280×800、headless Chromium、固定窗口取中位）",
+      "expect": "FPS 中位数 ≥ 55、单步 ≤ 0.08 毫秒、整段 2000 步 ≤ 0.2 秒",
+      "pass_condition": "fpsMedian ≥ 55、singleStepMs ≤ 0.08、fullRunMs ≤ 200",
+      "automated": true,
+      "test": "tests/quantitative.spec.ts::Q4",
+      "requirement_ids": [
+        "R18"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R01",
+      "round": 1,
+      "text": "参数面板四滑块：电阻 R 200–2400 欧步长 10 默认 1000，电容 C 0.1–2.2 微法步长 0.1 默认 1.0，电感 L 0–200 毫亨步长 1 默认 0，源电压 V 1–12 伏步长 0.1 默认 5.0；三条预设工况一键套用",
+      "where": "03_reference/src/ui/params.ts::parseParams / src/ui/app.ts::applyPreset / index.html(#sl-r,#sl-c,#sl-l,#sl-v,#preset-rc,#preset-rl,#preset-rlc)",
+      "rubric_ids": [
+        "V1",
+        "F9"
+      ]
+    },
+    {
+      "id": "R02",
+      "round": 1,
+      "text": "每条滑块右侧显示当前数值与单位；参数改动后重算耗时不超过 100 毫秒",
+      "where": "03_reference/src/ui/app.ts::onSliderInput / src/engine/engine.ts::snapshot",
+      "rubric_ids": [
+        "F1"
+      ]
+    },
+    {
+      "id": "R03",
+      "round": 1,
+      "text": "时间—电压坐标：横轴 0 至 6 毫秒、纵轴 0 至 6 伏，背景 12 × 6 等距网格（每格 0.5 毫秒 × 1 伏），原点在左下角，零电平线为 v = 0",
+      "where": "03_reference/src/render/waveform.ts::waveGeo / src/render/canvas.ts::drawGrid",
+      "rubric_ids": [
+        "V2"
+      ]
+    },
+    {
+      "id": "R04",
+      "round": 1,
+      "text": "实时波形：已走过的部分以 2 像素实线画到当前时刻，未走完的部分以虚线预告完整波形",
+      "where": "03_reference/src/render/waveform.ts::drawWaveform",
+      "rubric_ids": [
+        "V3"
+      ]
+    },
+    {
+      "id": "R05",
+      "round": 1,
+      "text": "63.2% 阈值横线与交点标记，交点旁贴时间常数读数；节点电压与支路电流读数贴在标记旁",
+      "where": "03_reference/src/render/waveform.ts::drawTauMarker / src/render/canvas.ts::drawMarkerOverlay",
+      "rubric_ids": [
+        "V3"
+      ]
+    },
+    {
+      "id": "R06",
+      "round": 1,
+      "text": "时间常数 τ、稳态值 V_ss、超调量 Mp 各保留 3 位有效数字，单位随参数切换；对照面板并列三列（闭式值、数值解、相对误差），L = 0 按 τ = R·C 与 v_C(t) 闭式并展示公式，L > 0 标注无闭式 τ 并给 ζ 与 Mp 公式",
+      "where": "03_reference/src/ui/format.ts::fmtTau / src/model/analytic.ts::rcClosed / rlcClosed / src/ui/app.ts::compareRows / formulaHtml",
+      "rubric_ids": [
+        "F9",
+        "F4"
+      ]
+    },
+    {
+      "id": "R07",
+      "round": 1,
+      "text": "播放／暂停／重置；重置后参数保持当前值、时间归零；单步一次前进 24 步（0.06 毫秒）",
+      "where": "03_reference/src/ui/app.ts::play / pause / stepOnce / reset / src/integrate/accumulator.ts::stepFrame",
+      "rubric_ids": [
+        "F3"
+      ]
+    },
+    {
+      "id": "R08",
+      "round": 1,
+      "text": "时间推进用固定步长 2.5 微秒，渲染循环只负责按累计时间取整步数，不按帧长直接积分",
+      "where": "03_reference/src/integrate/accumulator.ts::advance / stepFrame / src/engine/engine.ts::run",
+      "rubric_ids": [
+        "F3",
+        "F2"
+      ]
+    },
+    {
+      "id": "R09",
+      "round": 1,
+      "text": "τ 必须在对 63.2% 阈值的穿越区间上做线性插值求得，不得直接取最接近的一个步点",
+      "where": "03_reference/src/sample/taufit.ts::interpolateCrossing / fitTau（nearestStepTau 作反例对照）",
+      "rubric_ids": [
+        "F4",
+        "Q1"
+      ]
+    },
+    {
+      "id": "R10",
+      "round": 1,
+      "text": "L = 0 时节点电压与闭式解的相对误差不超过 0.01%",
+      "where": "03_reference/src/model/analytic.ts::rcClosed / src/engine/engine.ts::precision / src/sample/kcl.ts::probeAnalytic",
+      "rubric_ids": [
+        "F4",
+        "Q2"
+      ]
+    },
+    {
+      "id": "R11",
+      "round": 2,
+      "text": "电感按梯形法伴随模型进入 MNA（G_eq = 2L/h、等效电流源 I_eq），二阶网表由同一套 MNA 求解；阻尼比 ζ = (R/2)·√(C/L) 与超调量 Mp = exp(−πζ/√(1−ζ²)) 在面板给出闭式对照；L = 0 时必须与第一轮的 RC 对照结果逐位一致",
+      "where": "03_reference/src/model/mna.ts::assembleBase / solveStep / src/model/analytic.ts::rlcClosed / src/integrate/trap.ts / be.ts",
+      "rubric_ids": [
+        "F5",
+        "F9"
+      ]
+    },
+    {
+      "id": "R12",
+      "round": 2,
+      "text": "每个未知节点的 KCL 残差随时间的曲线，纵轴为安培并取对数刻度；理想元件下残差应贴底在 1×10⁻⁹ 以下；每次装配 MNA 后残差必须现算；每 0.06 毫秒记一个采样点（每 24 步一点），6 毫秒整段对应 100 个采样点，少于 80 判为采样丢步",
+      "where": "03_reference/src/sample/kcl.ts::residualFromCurrents / maxResidual / maxResidualRecomputed / src/render/kclChart.ts::drawKcl",
+      "rubric_ids": [
+        "V4",
+        "Q3"
+      ]
+    },
+    {
+      "id": "R13",
+      "round": 2,
+      "text": "时间缩放四档（0.25×、0.5×、1×、2×）：缩放只改每帧推进的步数、不改 dt；同一组参数下 1× 与 2× 的采样序列必须逐点一致，否则判为把时间缩放错写成了步长缩放",
+      "where": "03_reference/src/integrate/accumulator.ts::stepsPerFrame / advanceByScale / src/engine/engine.ts::run",
+      "rubric_ids": [
+        "F2"
+      ]
+    },
+    {
+      "id": "R14",
+      "round": 2,
+      "text": "分段线性激励按固定种子 xorshift32 生成，每 0.06 毫秒取一帧并落盘；激励序列与采样序列都要能导出再读回，读回后与内存中的序列逐点一致",
+      "where": "03_reference/src/sample/generator.ts::xorshift32 / generateStimulus / src/sample/stimulus.ts / src/ui/exportCsv.ts::roundTrip",
+      "rubric_ids": [
+        "F6"
+      ]
+    },
+    {
+      "id": "R15",
+      "round": 3,
+      "text": "r、c、l、v、scale 五个查询参数写进地址栏；刷新或把链接发给同事打开，参数与画面保持一致；参数缺失或非法时回默认并给出提示，不静默出错",
+      "where": "03_reference/src/ui/params.ts::readQuery / writeQuery / validateParams",
+      "rubric_ids": [
+        "F7"
+      ]
+    },
+    {
+      "id": "R16",
+      "round": 3,
+      "text": "导出当前参数与 12 行误差表，列序固定为电阻、电容、电感、闭式时间常数、拟合时间常数、相对误差；行数与页面显示行数一致",
+      "where": "03_reference/src/ui/exportCsv.ts::errorCsv / sampleCsv / stimulusCsv",
+      "rubric_ids": [
+        "F8"
+      ]
+    },
+    {
+      "id": "R17",
+      "round": 3,
+      "text": "1280×800 与 768×1024 两个视口下都不出现横向滚动条；768 宽度下参数面板改为画布上方堆叠",
+      "where": "03_reference/src/styles.css（@media max-width:1024px）",
+      "rubric_ids": [
+        "V1",
+        "V5"
+      ]
+    },
+    {
+      "id": "R18",
+      "round": 3,
+      "text": "性能预算：FPS 不低于 55；单步耗时不超过 0.08 毫秒；名义时长 5 毫秒（2,000 步）的整段积分不超过 0.2 秒；控制台零报错",
+      "where": "03_reference/src/engine/engine.ts::perf / src/ui/app.ts::tickLoop / tests/helpers.ts::expectNoConsoleErrors",
+      "rubric_ids": [
+        "Q4"
+      ]
+    },
+    {
+      "id": "R19",
+      "round": 3,
+      "text": "误差表内置：表头写明所用步长、积分方法与误差阈值；12 行电阻逐行给出闭式时间常数、拟合时间常数与相对误差，阈值 0.1%，超过即整行标红并在表格末尾给出失败计数",
+      "where": "03_reference/src/ui/app.ts::renderErrorTable / src/ui/exportCsv.ts::errorCsv / baseline/circuit_baseline.json(sweep)",
+      "rubric_ids": [
+        "V6",
+        "Q1"
+      ]
+    },
+    {
+      "id": "R20",
+      "round": 3,
+      "text": "模型只覆盖集总参数线性时不变网表（电阻、电感、电容与理想独立源）；R = 0、C = 0、V ≤ 0 等非法组合整单拒绝并给出「时间常数无定义」提示，不白屏、控制台零报错",
+      "where": "03_reference/src/model/netlist.ts::buildNetlist / checkNetlist / src/ui/params.ts::validateParams / src/ui/app.ts::setState",
+      "rubric_ids": [
+        "F10"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC1",
+      "text": "一道完整的「电路仿真·Visual Coding 物理与工程仿真·困难」题：原始需求、输入素材、参考成品、rubric 四部分齐全，放一个目录/仓库。",
+      "where": "01_requirement/、02_input/、03_reference/、04_rubric/ 四个一级目录同处一仓，另有 05_license/、run.sh、evidence/，README.md 顶部即目录树",
+      "check": "仓根执行 find . -maxdepth 2 -type d | sort：四个目录与 05_license/ 同时出现、逐个 ls 非空、README.md 目录树与 find 输出逐行一致"
+    },
+    {
+      "id": "AC2",
+      "text": "参考成品能在干净环境启动运行，与原始需求逐条对应，达可交付水准。",
+      "where": "03_reference/（Vite 5 + TypeScript 5 + Canvas 2D），npm ci && npm run build && npm run preview；对应关系写在 docs/REQUIREMENT_MAP.md",
+      "check": "新目录解开按 README.md 五步执行，bash run.sh 退出码 0、末行 RESULT: PASS，日志存 evidence/run_clean_clone.log，另附 1280×800 与 768×1024 两张截图"
+    },
+    {
+      "id": "AC3",
+      "text": "rubric 对视觉、功能、定量结果各有可判定（是/否）的达标条件。",
+      "where": "20 条 rubric 分视觉 6 条、功能 10 条、定量 4 条，每条五字段齐全，见 04_rubric/rubric.json（与 docs/RUBRIC.md 同源生成）",
+      "check": "cd 03_reference && tsx tools/check_rubric.ts 断言三面都有条目、每条五字段齐全、判定方法非空、期望值含可判数值，并打印各维度条数（6／10／4）"
+    },
+    {
+      "id": "AC4",
+      "text": "附素材来源与授权说明（覆盖训练并允许改写）。",
+      "where": "05_license/授权说明.md 逐件写明来源与授权原句；05_license/依赖许可证清单.md 列第三方依赖的名称、版本、许可证、原文链接；授权原句同时写进 01_requirement/原始需求.md 合规段",
+      "check": "读该文档与清单，核对四项齐全（名称/版本/许可证/原文链接），并确认 01_requirement/原始需求.md 合规段的授权原句与 05_license/授权说明.md 一字不差"
+    },
+    {
+      "id": "AC5",
+      "text": "属指定场景与题型，不与其他单重复。",
+      "where": "题型声明为「Visual Coding 物理与工程仿真」、场景为「电路仿真·困难」、仿真对象为集总参数电路网表的 MNA 节点分析与 RC／RLC 暂态响应，写在 01_requirement/原始需求.md 首段",
+      "check": "与同族其他单比对目录树、CSV 表头与基线键，无同名素材、无同字段集、无同基线键；对照表见 evidence/SIBLING_DIFF.md（题型／场景／素材名／字段数／基线键／断言编号六列）"
+    }
+  ],
+  "blocking_criteria": [
+    {
+      "id": "B1",
+      "item": "τ 不插值而直接取最近步点",
+      "where": "03_reference/src/sample/taufit.ts::fitTau 里把 interpolateCrossing 换成 nearestStepTau",
+      "killed_by": "F4（nearest > 0.00101）、Q1（12 行 rel_err 整列超 1×10⁻³）",
+      "evidence": "evidence/mutant_M2.txt"
+    },
+    {
+      "id": "B2",
+      "item": "时间缩放改动 dt（把 dt 乘缩放系数）",
+      "where": "03_reference/src/integrate/accumulator.ts 里对 dt 乘 scale",
+      "killed_by": "F2（1× 与 2× 采样序列不再逐点一致）",
+      "evidence": "evidence/mutant_M5.txt"
+    },
+    {
+      "id": "B3",
+      "item": "步长不是 2.5 微秒，或梯形法退成后向欧拉导致误差与阶数超阈",
+      "where": "03_reference/src/integrate/trap.ts 的梯形权重退成 be 权重；dt 改值",
+      "killed_by": "Q3（观测阶落到 1.0）、F4（相对误差超 1×10⁻⁴）",
+      "evidence": "evidence/mutant_M1.txt"
+    },
+    {
+      "id": "B4",
+      "item": "激励使用未固定的随机源（丢掉 xorshift32 固定种子）",
+      "where": "03_reference/src/sample/generator.ts 里把 xorshift32 结果换成 Math.random()",
+      "killed_by": "F6（同种子两次激励序列不一致）",
+      "evidence": "evidence/mutant_M6.txt"
+    },
+    {
+      "id": "B5",
+      "item": "误差表用硬编码常量冒充现算（或 τ 公式写错导致整列超阈）",
+      "where": "03_reference/src/model/analytic.ts 的 τ 公式写成 2·R·C；直接写死误差列常量同理",
+      "killed_by": "Q1（误差列整列超阈）、F9（闭式值列与公式文本不一致）",
+      "evidence": "evidence/mutant_M7.txt"
+    },
+    {
+      "id": "B6",
+      "item": "控制台报错或页面白屏",
+      "where": "任意运行期异常（tests/helpers.ts::expectNoConsoleErrors 对 console.error/pageerror/requestfailed 全收）",
+      "killed_by": "F1–F10 末尾 expectNoConsoleErrors 断言失败；V1 画布像素统计为 0",
+      "evidence": "evidence/run.log（空态与非法输入段）"
+    }
+  ],
+  "authorization": "本包内的数值素材、参考稿、代码与文档由出题方自产，授权可用于模型训练与评测，允许改写、加工与再发布；第三方依赖按其原许可证使用，许可证原文随包附上。",
+  "modification_rules": [
+    {
+      "kind": "免费改",
+      "rule": "按评审意见对既有文档、断言、脚本、样式的修正，范围在二十条需求之内，不限次数到验收通过为止。"
+    },
+    {
+      "kind": "协商改",
+      "rule": "新增一条需求（例如再加一条残差参考线或再加一个预设网表），按新增规模另议工期，不改报价。"
+    },
+    {
+      "kind": "不做",
+      "rule": "9.4 六条不含项内的任何内容（模型扩展、写入与服务端、数据采集、第三方付费素材、生产部署、跨机器性能外推）。"
+    },
+    {
+      "kind": "改动留痕",
+      "rule": "任何改动都要重跑八步自检并在 evidence/ 留新日志，不口头承诺。"
+    }
+  ]
+}

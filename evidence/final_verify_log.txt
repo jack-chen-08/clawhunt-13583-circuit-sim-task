@@ -1,0 +1,129 @@
+
+=== ① 变异体重跑（M1 / M2 / M7 / M8 落点修正后） ===
+$ python3 scripts/run_mutants.py --only M1,M2,M7,M8
+M1：src/integrate/trap.ts → failed=8 ids=F1,F10,F4,F5,F7,Q1,Q2,Q3 caught=Q3,F4（146.9 s）
+M2：src/sample/taufit.ts → failed=5 ids=F1,F4,F7,Q1,V3 caught=Q1,F4（122.6 s）
+M7：src/model/analytic.ts → failed=1 ids=Q1 caught=Q1（74.3 s）
+M8：src/model/mna.ts → failed=3 ids=F4,Q3,V4 caught=Q3（102.3 s）
+
+WROTE evidence/mutants.json（8 个变异体，被抓住 8 个）
+RESULT: PASS
+→ rc=0（446.2 秒）
+
+=== ② 四态矩阵 ===
+$ python3 scripts/run_matrix.py
+[1/4] reference：playwright --project=main …
+      → 18 passed / 0 failed（55.3 s）
+      → 18 passed / 0 failed（53.3 s）
+[3/4] initial：只有 DOM 骨架、无求解器 …
+      → __sim 存在=False，契约键 0 个，画布墨点 0
+[4/4] empty：空目录提交 …
+      → __sim 存在=False，http 状态 200
+
+WROTE verification-artifacts/matrix.json（4 态，用例 18 条）
+RESULT: PASS
+→ rc=0（136.0 秒）
+
+=== ③ 目检截图 ===
+$ node scripts/capture_shots.mjs
+shot 1280x800_full.png {"readouts":["1.000 ms","5.000 V","—","—","5.000 mA","3.160 V","6.73e-16 A","2400 / 2400"],"tableRows":12,"compareRows":3,"scrollW":1280,"clientW":1280,"horizontalOverflow":false,"panelBox":{"x":0,"y":0,"w":320,"h":790},
+shot 768x1024_full.png {"readouts":["1.000 ms","5.000 V","—","—","5.000 mA","3.160 V","6.73e-16 A","2400 / 2400"],"tableRows":12,"compareRows":3,"scrollW":768,"clientW":768,"horizontalOverflow":false,"panelBox":{"x":0,"y":0,"w":768,"h":874},"c
+shot 1280_wave.png {"readouts":["1.000 ms","5.000 V","—","—","5.000 mA","3.160 V","6.73e-16 A","2400 / 2400"],"tableRows":12,"compareRows":3,"scrollW":1280,"clientW":1280,"horizontalOverflow":false,"panelBox":{"x":0,"y":0,"w":320,"h":790},
+shot 1280_table.png {"readouts":["1.000 ms","5.000 V","—","—","5.000 mA","3.160 V","6.73e-16 A","2400 / 2400"],"tableRows":12,"compareRows":3,"scrollW":1280,"clientW":1280,"horizontalOverflow":false,"panelBox":{"x":0,"y":-967,"w":320,"h":79
+WROTE /mnt/c/Users/X/Desktop/交付/交付_13583/evidence/screenshots/shots.json
+→ rc=0（26.3 秒）
+
+=== ④ 干净目录复跑（tar 拷到 /tmp/verify_13583，node_modules 软链，跑 bash run.sh） ===
+dist/assets/main-BNWaWMjC.css   5.82 kB │ gzip:  1.79 kB
+dist/assets/main-5lchbIyc.js   46.09 kB │ gzip: 17.00 kB
+✓ built in 432ms
+
+② 可复算校验（scripts/determinism_check.py）
+13583 题包 · 可复算校验（2026-12-27 00:53:08）
+==============================================================================
+[PASS] C1     种子重跑一致（gen_inputs.py --verify）：RESULT: PASS
+[PASS] C2     素材指纹与文档一致
+[PASS] C3     授权原句两处逐字一致：05_license=True 01_requirement=True
+[PASS] C4     基线逐键复算（oracle.py --check）：RESULT: PASS
+[PASS] C5     rubric 与需求映射机械检查：rubric=RESULT: PASS 映射=RESULT: PASS
+[PASS] C6     三张参考稿自洽（无外链、有 viewBox 与系统字体栈）：3 张 svg 
+[PASS] C7     七目录无空、素材行数 13/13/101
+==============================================================================
+指纹清单：evidence/sha256sums.txt（177 个文件）
+RESULT: PASS
+
+③ 18 条 Playwright 用例（--project=main）
+
+[1A[2K[15/18] [main] › visual.spec.ts:12:3 › V1 参数面板与画布布局（1280×800） › V1 面板 320 px、画布 960×540、四条滑块纵向等距 12 px、无横向滚动条
+[1A[2K[16/18] [main] › visual.spec.ts:55:3 › V3 波形与 τ 标记 › V3 已走段 2 px 实线、未走段虚线、63.2% 阈值横线、交点 6 px 圆点并贴 τ 读数
+[1A[2K[17/18] [main] › visual.spec.ts:120:3 › V4 KCL 残差曲线 › V4 对数纵轴 10⁻¹⁸…10⁻⁸、10⁻⁹ A 参考线同屏、点数等于采样点数 100
+[1A[2K[18/18] [main] › visual.spec.ts:156:3 › V5 768 宽度排布 › V5 面板堆到画布上方、滑块两列排布、无横向滚动条
+[1A[2K  18 passed (38.6s)
+
+④ 复算一遍用例计数
+指纹清单：evidence/sha256sums.txt（177 个文件）
+
+RESULT: PASS
+→ rc=0
+干净复跑日志 → 05_license/verify_log.txt（2054 字节）
+
+=== ⑤ MANIFEST ===
+$ python3 scripts/gen_manifest.py
+WROTE MANIFEST.md：173 行，179 个文件，合计 1790964 字节
+→ rc=0（0.5 秒）
+
+=== ⑥ 可复算校验（最终指纹，含 MANIFEST） ===
+$ python3 scripts/determinism_check.py
+13583 题包 · 可复算校验（2026-12-27 00:54:15）
+==============================================================================
+[PASS] C1     种子重跑一致（gen_inputs.py --verify）：RESULT: PASS
+[PASS] C2     素材指纹与文档一致
+[PASS] C3     授权原句两处逐字一致：05_license=True 01_requirement=True
+[PASS] C4     基线逐键复算（oracle.py --check）：RESULT: PASS
+[PASS] C5     rubric 与需求映射机械检查：rubric=RESULT: PASS 映射=RESULT: PASS
+[PASS] C6     三张参考稿自洽（无外链、有 viewBox 与系统字体栈）：3 张 svg 
+[PASS] C7     七目录无空、素材行数 13/13/101
+==============================================================================
+指纹清单：evidence/sha256sums.txt（177 个文件）
+RESULT: PASS
+→ rc=0（8.5 秒）
+
+### 实测数字（2026-12-27 00:54:24）
+
+- 参考成品：18 passed / 0 failed（55.3 秒）
+  - 状态 `reference`（参考成品（03_reference））：passed=18 failed=0 blocked=0 → 判 达标
+  - 状态 `variant`（等价实现（alt1））：passed=18 failed=0 blocked=0 → 判 达标
+  - 状态 `initial`（骨架态（无求解器））：passed=0 failed=0 blocked=18 → 判 不达标（18 条均不可判）
+  - 状态 `empty`（空目录提交）：passed=0 failed=0 blocked=18 → 判 不达标（18 条均不可判）
+- 八个变异体：抓住 8/8
+  - M1 `03_reference/src/integrate/trap.ts`：梯形法退成后向欧拉，只剩一阶 → 实际失败 F1,F10,F4,F5,F7,Q1,Q2,Q3；期望 Q3,F4；hit=是
+  - M2 `03_reference/src/sample/taufit.ts`：τ 不做插值，取最近步点 → 实际失败 F1,F4,F7,Q1,V3；期望 Q1,F4；hit=是
+  - M3 `03_reference/src/model/netlist.ts`：电阻硬编码 1000 欧，不读元件值 → 实际失败 F1,F10,F4,F7,Q1,Q2；期望 Q1,Q2；hit=是
+  - M4 `03_reference/src/model/mna.ts`：电导 stamp 符号写成 +G，KCL 符号反 → 实际失败 F1,F10,F4,F5,F6,F7,F9,Q1,Q2,Q3,V3,V4；期望 Q2,F4；hit=是
+  - M5 `03_reference/src/integrate/accumulator.ts`：时间缩放改成 dt 乘缩放系数（本包里等价落点：每帧步数不再随 scale 变化，帧数不成反比） → 实际失败 F2；期望 F2；hit=是
+  - M6 `03_reference/src/sample/generator.ts`：激励改用 Math.random，丢掉固定种子（标书落点写作 stimulus.ts，本包生成器在 generator.ts，判据不变） → 实际失败 F6；期望 F6；hit=是
+  - M7 `03_reference/src/model/analytic.ts`：时间常数公式写成 τ = 2·R·C → 实际失败 Q1；期望 Q1,F9；hit=是
+  - M8 `03_reference/src/model/mna.ts`：残差求和漏掉最后一条支路 → 实际失败 F4,Q3,V4；期望 Q3；hit=是
+- 指纹清单：evidence/sha256sums.txt，177 个文件（`sha256sum -c evidence/sha256sums.txt` 可逐行验）
+- 文件数（不含 node_modules / dist / test-results / .git / playwright-report，且不含 sha256sums.txt / determinism.txt / final_verify_log.txt 三件自指·日志件）：177
+- 干净目录复跑：`05_license/verify_log.txt`（末行 `RESULT: PASS`）
+
+RESULT: PASS
+RUN_LOG.md 实测节已覆写
+回执 → /home/ubuntuuser/桌面/clawhunt/中标交付_20261226/13583/交付回执_顾清_20261226.md
+
+=== ⑧ 收尾复收指纹（含刚覆写的 RUN_LOG / 回执） ===
+$ python3 scripts/determinism_check.py
+13583 题包 · 可复算校验（2026-12-27 00:54:24）
+==============================================================================
+[PASS] C1     种子重跑一致（gen_inputs.py --verify）：RESULT: PASS
+[PASS] C2     素材指纹与文档一致
+[PASS] C3     授权原句两处逐字一致：05_license=True 01_requirement=True
+[PASS] C4     基线逐键复算（oracle.py --check）：RESULT: PASS
+[PASS] C5     rubric 与需求映射机械检查：rubric=RESULT: PASS 映射=RESULT: PASS
+[PASS] C6     三张参考稿自洽（无外链、有 viewBox 与系统字体栈）：3 张 svg 
+[PASS] C7     七目录无空、素材行数 13/13/101
+==============================================================================
+指纹清单：evidence/sha256sums.txt（177 个文件）
+RESULT: PASS
+→ rc=0（8.1 秒）

@@ -1,0 +1,22 @@
+{
+  "dt_s": 2.5e-06,
+  "integrator": "trapezoidal",
+  "node_method": "mna",
+  "dt_oracle_ratio": 10,
+  "kcl_tol": 1e-09,
+  "tol_vs_analytic": 0.0001,
+  "tol_vs_oracle": 0.005,
+  "tau_fit_tol": 0.001,
+  "tau_threshold_ratio": 0.632,
+  "order_expected": 2.0,
+  "step_cap_per_frame": 8,
+  "scale_ladder": [0.25, 0.5, 1.0, 2.0],
+  "seed": 20261224,
+  "fps_floor": 55,
+  "step_ms_ceiling": 0.08,
+  "defaults": {
+    "r_ohm": 1000,
+    "c_uf": 1.0,
+    "vsrc_v": 5.0
+  }
+}

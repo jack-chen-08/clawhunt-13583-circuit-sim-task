@@ -1,0 +1,253 @@
+{
+  "task_id": "13583",
+  "generated_by": "scripts/run_mutants.py",
+  "generated_at": "2026-12-27 00:50:23",
+  "mutants": [
+    {
+      "id": "M1",
+      "mutated_file": "03_reference/src/integrate/trap.ts",
+      "mutated_logic": "梯形法退成后向欧拉，只剩一阶",
+      "mutation": {
+        "old": "return solveStep(ctx, state, h, 'trapezoidal', srcValue);",
+        "new": "return solveStep(ctx, state, h, 'be', srcValue);"
+      },
+      "expected_failed_checks": [
+        "Q3",
+        "F4"
+      ],
+      "expect_note": "观测阶落到 1.0、相对误差 1.3×10⁻³ > 1×10⁻⁴",
+      "actually_failed_ids": [
+        "F1",
+        "F10",
+        "F4",
+        "F5",
+        "F7",
+        "Q1",
+        "Q2",
+        "Q3"
+      ],
+      "caught_expected": [
+        "Q3",
+        "F4"
+      ],
+      "caught": true,
+      "passed": 10,
+      "failed": 8,
+      "seconds": 146.9,
+      "exit_code": 1,
+      "command": "cd <临时副本>/03_reference && ./node_modules/.bin/vite build && ./node_modules/.bin/playwright test --project=main --reporter=line",
+      "log": "evidence/mutant_M1.txt"
+    },
+    {
+      "id": "M2",
+      "mutated_file": "03_reference/src/sample/taufit.ts",
+      "mutated_logic": "τ 不做插值，取最近步点",
+      "mutation": {
+        "old": "        found: true,\n        tau,",
+        "new": "        found: true,\n        tau: nearestStepTau(samples, probe, vss, ratio),"
+      },
+      "expected_failed_checks": [
+        "Q1",
+        "F4"
+      ],
+      "expect_note": "τ 拟合相对误差 1.25×10⁻³ > 1×10⁻³",
+      "actually_failed_ids": [
+        "F1",
+        "F4",
+        "F7",
+        "Q1",
+        "V3"
+      ],
+      "caught_expected": [
+        "Q1",
+        "F4"
+      ],
+      "caught": true,
+      "passed": 13,
+      "failed": 5,
+      "seconds": 122.6,
+      "exit_code": 1,
+      "command": "cd <临时副本>/03_reference && ./node_modules/.bin/vite build && ./node_modules/.bin/playwright test --project=main --reporter=line",
+      "log": "evidence/mutant_M2.txt"
+    },
+    {
+      "id": "M3",
+      "mutated_file": "03_reference/src/model/netlist.ts",
+      "mutated_logic": "电阻硬编码 1000 欧，不读元件值",
+      "mutation": {
+        "old": "elements.push({ kind: 'R', name: 'R1', a: 2, b: 1, value: p.r_ohm });",
+        "new": "elements.push({ kind: 'R', name: 'R1', a: 2, b: 1, value: 1000 });"
+      },
+      "expected_failed_checks": [
+        "Q1",
+        "Q2"
+      ],
+      "expect_note": "τ 相对偏差 1.2×10⁻²（扫阻工况整列走样）",
+      "actually_failed_ids": [
+        "F1",
+        "F10",
+        "F4",
+        "F7",
+        "Q1",
+        "Q2"
+      ],
+      "caught_expected": [
+        "Q1",
+        "Q2"
+      ],
+      "caught": true,
+      "passed": 12,
+      "failed": 6,
+      "seconds": 188.6,
+      "exit_code": 1,
+      "command": "cd <临时副本>/03_reference && ./node_modules/.bin/vite build && ./node_modules/.bin/playwright test --project=main --reporter=line",
+      "log": "evidence/mutant_M3.txt"
+    },
+    {
+      "id": "M4",
+      "mutated_file": "03_reference/src/model/mna.ts",
+      "mutated_logic": "电导 stamp 符号写成 +G，KCL 符号反",
+      "mutation": {
+        "old": "stampG(baseA, e.a, e.b, 1 / e.value);",
+        "new": "stampG(baseA, e.a, e.b, -1 / e.value);"
+      },
+      "expected_failed_checks": [
+        "Q2",
+        "F4"
+      ],
+      "expect_note": "节点电压相对偏差 4.7×10⁻¹",
+      "actually_failed_ids": [
+        "F1",
+        "F10",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F9",
+        "Q1",
+        "Q2",
+        "Q3",
+        "V3",
+        "V4"
+      ],
+      "caught_expected": [
+        "Q2",
+        "F4"
+      ],
+      "caught": true,
+      "passed": 6,
+      "failed": 12,
+      "seconds": 240.6,
+      "exit_code": 1,
+      "command": "cd <临时副本>/03_reference && ./node_modules/.bin/vite build && ./node_modules/.bin/playwright test --project=main --reporter=line",
+      "log": "evidence/mutant_M4.txt"
+    },
+    {
+      "id": "M5",
+      "mutated_file": "03_reference/src/integrate/accumulator.ts",
+      "mutated_logic": "时间缩放改成 dt 乘缩放系数（本包里等价落点：每帧步数不再随 scale 变化，帧数不成反比）",
+      "mutation": {
+        "old": "const total = this.rem + this.scale * this.base;",
+        "new": "const total = this.rem + this.base;"
+      },
+      "expected_failed_checks": [
+        "F2"
+      ],
+      "expect_note": "1× 与 2× 序列帧数不再成反比",
+      "actually_failed_ids": [
+        "F2"
+      ],
+      "caught_expected": [
+        "F2"
+      ],
+      "caught": true,
+      "passed": 17,
+      "failed": 1,
+      "seconds": 60.2,
+      "exit_code": 1,
+      "command": "cd <临时副本>/03_reference && ./node_modules/.bin/vite build && ./node_modules/.bin/playwright test --project=main --reporter=line",
+      "log": "evidence/mutant_M5.txt"
+    },
+    {
+      "id": "M6",
+      "mutated_file": "03_reference/src/sample/generator.ts",
+      "mutated_logic": "激励改用 Math.random，丢掉固定种子（标书落点写作 stimulus.ts，本包生成器在 generator.ts，判据不变）",
+      "mutation": {
+        "old": "vIn.push(round4(vmax * (x / 4294967296)));",
+        "new": "vIn.push(round4(vmax * Math.random()));"
+      },
+      "expected_failed_checks": [
+        "F6"
+      ],
+      "expect_note": "同种子两次序列不同",
+      "actually_failed_ids": [
+        "F6"
+      ],
+      "caught_expected": [
+        "F6"
+      ],
+      "caught": true,
+      "passed": 17,
+      "failed": 1,
+      "seconds": 63.4,
+      "exit_code": 1,
+      "command": "cd <临时副本>/03_reference && ./node_modules/.bin/vite build && ./node_modules/.bin/playwright test --project=main --reporter=line",
+      "log": "evidence/mutant_M6.txt"
+    },
+    {
+      "id": "M7",
+      "mutated_file": "03_reference/src/model/analytic.ts",
+      "mutated_logic": "时间常数公式写成 τ = 2·R·C",
+      "mutation": {
+        "old": "tau: rOhm * cF,",
+        "new": "tau: 2 * rOhm * cF,"
+      },
+      "expected_failed_checks": [
+        "Q1",
+        "F9"
+      ],
+      "expect_note": "误差列整列超阈（相对误差 100%）",
+      "actually_failed_ids": [
+        "Q1"
+      ],
+      "caught_expected": [
+        "Q1"
+      ],
+      "caught": true,
+      "passed": 17,
+      "failed": 1,
+      "seconds": 74.3,
+      "exit_code": 1,
+      "command": "cd <临时副本>/03_reference && ./node_modules/.bin/vite build && ./node_modules/.bin/playwright test --project=main --reporter=line",
+      "log": "evidence/mutant_M7.txt"
+    },
+    {
+      "id": "M8",
+      "mutated_file": "03_reference/src/model/mna.ts",
+      "mutated_logic": "残差求和漏掉最后一条支路",
+      "mutation": {
+        "old": "    let s = 0;\n    for (let ei = 0; ei < nl.elements.length; ei++) {\n      const e = nl.elements[ei];\n      if (e.a === k) s += cur[ei];",
+        "new": "    let s = 0;\n    for (let ei = 0; ei < nl.elements.length - 1; ei++) {\n      const e = nl.elements[ei];\n      if (e.a === k) s += cur[ei];"
+      },
+      "expected_failed_checks": [
+        "Q3"
+      ],
+      "expect_note": "残差 5.0×10⁻³ 安 > 1×10⁻⁹",
+      "actually_failed_ids": [
+        "F4",
+        "Q3",
+        "V4"
+      ],
+      "caught_expected": [
+        "Q3"
+      ],
+      "caught": true,
+      "passed": 15,
+      "failed": 3,
+      "seconds": 102.3,
+      "exit_code": 1,
+      "command": "cd <临时副本>/03_reference && ./node_modules/.bin/vite build && ./node_modules/.bin/playwright test --project=main --reporter=line",
+      "log": "evidence/mutant_M8.txt"
+    }
+  ]
+}

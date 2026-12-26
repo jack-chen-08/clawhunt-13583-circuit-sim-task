@@ -1,0 +1,464 @@
+/* 明亮暖色玻璃拟态 · 只用系统字体栈（不下载任何 webfont，符合离线合规口径） */
+:root {
+  --bg: #fbf6ec;
+  --bg2: #f6efdf;
+  --card: rgba(255, 252, 245, 0.78);
+  --line: #e6dcc6;
+  --ink: #3f3626;
+  --ink2: #7a6f5c;
+  --num: #1f6fd0;
+  --warn: #c0392b;
+  --amber: #d08a2a;
+  --radius: 14px;
+  --font: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 滚动条不占布局宽度：1280×800 视口下 clientWidth 恰为 1280，
+   面板 320 + 主画布 960 正好铺满，页面纵向可滚但不产生横向滚动条（V1／V5 判据）。 */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0 0 4px;
+  letter-spacing: 0.5px;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+#app {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1280px;
+}
+
+/* ---------- 左侧控制面板：固定 320 像素 ---------- */
+#panel {
+  width: 320px;
+  flex: 0 0 320px;
+  padding: 16px;
+  background: var(--card);
+  /* 这里原先有 backdrop-filter: blur(8px)。软件渲染下每帧要对 320×900 区域做 8px 高斯模糊，
+     实测把播放帧率从 ~59 fps 压到 ~30 fps（headless Chromium 131 / SwiftShader，见 evidence/perf.json）。
+     面板背景本就是接近不透明的暖白色，去掉毛玻璃后视觉差异可忽略，故改为不透明背景 + 无滤镜。 */
+  border-right: 1px solid var(--line);
+  border-bottom-right-radius: var(--radius);
+  box-shadow: 0 2px 14px rgba(120, 100, 60, 0.08);
+}
+
+.sub {
+  margin: 0 0 12px;
+  color: var(--ink2);
+  font-size: 12px;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.presets button,
+.controls button,
+.exports button {
+  font-family: var(--font);
+  font-size: 12px;
+  padding: 7px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.presets button:hover,
+.controls button:hover,
+.exports button:hover {
+  border-color: var(--num);
+}
+
+.presets button:active,
+.controls button:active,
+.exports button:active {
+  transform: translateY(1px);
+}
+
+.presets button.active,
+.controls button.active {
+  background: #e8f1fc;
+  border-color: var(--num);
+  color: var(--num);
+  font-weight: 600;
+}
+
+/* 四条滑块：纵向等距 12 像素 */
+#sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.slider-row {
+  display: block;
+}
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.slider-head label {
+  font-size: 12px;
+  color: var(--ink2);
+}
+
+.slider-head output {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.slider-row input[type='range'] {
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--num);
+}
+
+.selects {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.selects label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink2);
+  gap: 8px;
+}
+
+.selects select {
+  font-family: var(--font);
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+  color: var(--ink);
+  min-width: 150px;
+}
+
+.controls,
+.exports {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.schematic {
+  margin-top: 4px;
+  padding: 6px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: #fffdf8;
+}
+
+.schematic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 右侧舞台：主画布 960 × 540 ---------- */
+#stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+}
+
+.hint {
+  display: none;
+  margin: 8px 12px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #e8c4bd;
+  background: #fdf1ee;
+  color: var(--warn);
+  font-size: 12px;
+}
+
+.hint.hint-show {
+  display: block;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 960px;
+  max-width: 100%;
+  line-height: 0;
+}
+
+#wave {
+  display: block;
+  width: 960px;
+  height: 540px;
+}
+
+#kcl {
+  display: block;
+  width: 960px;
+  height: 170px;
+}
+
+.marker {
+  position: absolute;
+  transform: translate(-50%, -140%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid var(--warn);
+  color: var(--warn);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.marker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+
+.kcl-ref {
+  position: absolute;
+  right: 10px;
+  transform: translateY(-130%);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--warn);
+  background: rgba(255, 253, 248, 0.9);
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid #e8c4bd;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 12px;
+  padding: 10px 12px 4px;
+}
+
+.ro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.ro-k {
+  font-size: 11px;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+.ro-v {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ---------- 下方两张表 ---------- */
+.card {
+  margin: 14px 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 14px rgba(120, 100, 60, 0.06);
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.tbl th,
+.tbl td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-family: var(--mono);
+}
+
+.tbl thead th {
+  font-family: var(--font);
+  color: var(--ink2);
+  font-weight: 600;
+  background: #fffdf8;
+}
+
+#compare-table th:first-child,
+#compare-table td:first-child {
+  text-align: left;
+  font-family: var(--font);
+}
+
+.tbl tbody tr.fail td {
+  color: var(--warn);
+  background: #fdf1ee;
+  font-weight: 600;
+}
+
+.tbl tfoot td {
+  text-align: left;
+  border-bottom: none;
+  font-family: var(--font);
+}
+
+.fail-count.ok {
+  color: #2e7d32;
+}
+
+.fail-count.bad {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.tbl-note {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink2);
+}
+
+.note-line {
+  line-height: 1.7;
+}
+
+.formula {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+}
+
+.fm-title {
+  font-size: 12px;
+  color: var(--ink2);
+  margin-bottom: 6px;
+}
+
+.fm-line code {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--num);
+}
+
+.fm-note {
+  font-size: 12px;
+  color: var(--ink2);
+  margin-top: 4px;
+}
+
+/* ---------- 768 像素断点：面板折到上方、滑块两列、画布不横向溢出 ---------- */
+@media (max-width: 900px) {
+  #app {
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  #panel {
+    width: 100%;
+    flex: 1 1 auto;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    border-bottom-right-radius: 0;
+  }
+
+  #sliders {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  #stage {
+    width: 100%;
+  }
+
+  .canvas-wrap {
+    width: 100%;
+  }
+
+  #wave,
+  #kcl {
+    width: 100%;
+    height: auto;
+  }
+
+  .readouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

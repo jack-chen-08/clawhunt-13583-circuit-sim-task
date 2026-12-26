@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 768 1024" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif">
+  <title>13583 参考视觉稿 03 · 768×1024 排布</title>
+  <desc>口径稿：768 宽度下参数面板改为画布上方堆叠；四条滑块两列排布（R 与 C 同行、L 与 V 同行）；误差表不改横向滚动，改为表内换行；不出现横向滚动条。</desc>
+  <rect width="768" height="1024" fill="#fbfaf6"/>
+  <rect x="0" y="0" width="768" height="300" fill="#ffffff" stroke="#c9c5bb"/>
+  <text x="16" y="26" font-size="14" font-weight="600" fill="#1d1b18">参数面板 · 宽 768 px（堆到画布上方）</text>
+  <text x="16" y="44" font-size="11" fill="#6b665c">口径：两列排布，列宽 368 px，列间距 16 px；R 与 C 同行、L 与 V 同行；两行间距 12 px；无横向滚动条。</text>
+
+  <!-- 第一行：R | C -->
+  <g>
+    <text x="16" y="76" font-size="12" fill="#1d1b18">电阻 R</text>
+    <rect x="16" y="84" width="300" height="4" rx="2" fill="#d8d3c8"/>
+    <rect x="16" y="84" width="120" height="4" rx="2" fill="#2f6f4f"/>
+    <circle cx="136" cy="86" r="6" fill="#2f6f4f"/>
+    <text x="324" y="90" font-size="12" fill="#1d1b18">1000 Ω</text>
+
+    <text x="384" y="76" font-size="12" fill="#1d1b18">电容 C</text>
+    <rect x="384" y="84" width="300" height="4" rx="2" fill="#d8d3c8"/>
+    <rect x="384" y="84" width="160" height="4" rx="2" fill="#2f6f4f"/>
+    <circle cx="544" cy="86" r="6" fill="#2f6f4f"/>
+    <text x="692" y="90" font-size="12" fill="#1d1b18">1.0 µF</text>
+  </g>
+
+  <!-- 第二行：L | V -->
+  <g>
+    <text x="16" y="116" font-size="12" fill="#1d1b18">电感 L</text>
+    <rect x="16" y="124" width="300" height="4" rx="2" fill="#d8d3c8"/>
+    <circle cx="18" cy="126" r="6" fill="#2f6f4f"/>
+    <text x="324" y="130" font-size="12" fill="#1d1b18">0 mH</text>
+
+    <text x="384" y="116" font-size="12" fill="#1d1b18">源电压 V</text>
+    <rect x="384" y="124" width="300" height="4" rx="2" fill="#d8d3c8"/>
+    <rect x="384" y="124" width="100" height="4" rx="2" fill="#2f6f4f"/>
+    <circle cx="484" cy="126" r="6" fill="#2f6f4f"/>
+    <text x="692" y="130" font-size="12" fill="#1d1b18">5.0 V</text>
+  </g>
+
+  <g fill="none" stroke="#c9c5bb" stroke-width="1">
+    <rect x="16" y="148" width="140" height="28" rx="4"/>
+    <rect x="168" y="148" width="140" height="28" rx="4"/>
+    <rect x="320" y="148" width="140" height="28" rx="4"/>
+    <rect x="472" y="148" width="140" height="28" rx="4"/>
+    <rect x="624" y="148" width="128" height="28" rx="4"/>
+  </g>
+  <g font-size="11" fill="#1d1b18">
+    <text x="34" y="167">RC 充电</text><text x="186" y="167">RL 启动</text><text x="338" y="167">RLC 振荡</text>
+    <text x="490" y="167">播放 / 暂停</text><text x="642" y="167">重置</text>
+  </g>
+
+  <text x="16" y="200" font-size="12" font-weight="600" fill="#1d1b18">读数（两列，各 3 位有效数字）</text>
+  <g font-size="11" fill="#1d1b18">
+    <text x="16" y="222" fill="#6b665c">τ</text><text x="324" y="222">1.000 ms</text>
+    <text x="384" y="222" fill="#6b665c">V_ss</text><text x="692" y="222">5.000 V</text>
+    <text x="16" y="240" fill="#6b665c">63.2% 阈值</text><text x="324" y="240">3.160 V</text>
+    <text x="384" y="240" fill="#6b665c">i(0+)</text><text x="692" y="240">5.000 mA</text>
+    <text x="16" y="258" fill="#6b665c">KCL 残差</text><text x="324" y="258">6.73e-16 A</text>
+    <text x="384" y="258" fill="#6b665c">Mp / tp</text><text x="692" y="258">— / —</text>
+  </g>
+  <text x="16" y="284" font-size="11" fill="#6b665c">闭式对照三列与公式区在 768 宽度下折到面板底部（列宽 240 / 240 / 240），不横向滚动。</text>
+
+  <!-- 主画布：768 宽，比例保持 16:9 → 752×423（左右各 8 px 边距） -->
+  <rect x="8" y="300" width="752" height="423" fill="#ffffff" stroke="#c9c5bb"/>
+  <text x="20" y="322" font-size="11" fill="#6b665c">主画布 752×423（16:9 等比缩放）· 网格仍 12×6 · 刻度标签不重叠</text>
+  <rect x="60" y="336" width="660" height="370" fill="#fffefb" stroke="#e6e2d8"/>
+  <g stroke="#eae6dc" stroke-width="1">
+    <line x1="115" y1="336" x2="115" y2="706"/><line x1="170" y1="336" x2="170" y2="706"/><line x1="225" y1="336" x2="225" y2="706"/>
+    <line x1="280" y1="336" x2="280" y2="706"/><line x1="335" y1="336" x2="335" y2="706"/><line x1="390" y1="336" x2="390" y2="706"/>
+    <line x1="445" y1="336" x2="445" y2="706"/><line x1="500" y1="336" x2="500" y2="706"/><line x1="555" y1="336" x2="555" y2="706"/>
+    <line x1="610" y1="336" x2="610" y2="706"/><line x1="665" y1="336" x2="665" y2="706"/>
+    <line x1="60" y1="645" x2="720" y2="645"/><line x1="60" y1="583" x2="720" y2="583"/><line x1="60" y1="522" x2="720" y2="522"/>
+    <line x1="60" y1="460" x2="720" y2="460"/><line x1="60" y1="398" x2="720" y2="398"/><line x1="60" y1="336" x2="720" y2="336"/>
+  </g>
+  <line x1="60" y1="460" x2="720" y2="460" stroke="#b4532a" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="68" y="454" font-size="10" fill="#b4532a">63.2% 阈值 3.160 V</text>
+  <path d="M60 706 L115 614 L170 560 L225 522 L280 522 L335 522" fill="none" stroke="#2f6f4f" stroke-width="2"/>
+  <path d="M335 522 L390 522 L445 522 L500 522 L555 522 L610 522 L665 522 L720 522" fill="none" stroke="#2f6f4f" stroke-width="2" stroke-dasharray="7 5"/>
+  <circle cx="225" cy="522" r="3" fill="#b4532a" stroke="#ffffff" stroke-width="1"/>
+  <text x="235" y="538" font-size="11" fill="#b4532a">τ = 1.000 ms</text>
+
+  <!-- 误差表：表内换行，不横向滚动 -->
+  <rect x="8" y="731" width="752" height="285" fill="#ffffff" stroke="#c9c5bb"/>
+  <text x="20" y="752" font-size="12" font-weight="600" fill="#1d1b18">内置误差表 · 表内换行（每行两行文字，无横向滚动）</text>
+  <text x="20" y="770" font-size="11" fill="#6b665c">口径：每行第一行「电阻 / 电容 / 电感」，第二行「闭式 τ / 拟合 τ / 相对误差」；相对误差 &gt; 0.1% 整行标红；表末失败计数位固定可见。</text>
+  <g font-size="11" fill="#1d1b18">
+    <line x1="20" y1="784" x2="748" y2="784" stroke="#c9c5bb"/>
+    <text x="28" y="802">150 Ω · 0.470 µF · 0 mH</text>
+    <text x="28" y="818" fill="#6b665c">闭式 0.0705 ms · 拟合 0.0705 ms · 0.035%</text>
+    <line x1="20" y1="826" x2="748" y2="826" stroke="#e6e2d8"/>
+    <text x="28" y="844">600 Ω · 0.470 µF · 0 mH</text>
+    <text x="28" y="860" fill="#6b665c">闭式 0.2820 ms · 拟合 0.2820 ms · 0.033%</text>
+    <line x1="20" y1="868" x2="748" y2="868" stroke="#e6e2d8"/>
+    <text x="28" y="886">1000 Ω · 1.000 µF · 0 mH</text>
+    <text x="28" y="902" fill="#6b665c">闭式 1.0000 ms · 拟合 1.0000 ms · 0.033%</text>
+    <line x1="20" y1="910" x2="748" y2="910" stroke="#e6e2d8"/>
+    <text x="28" y="928">1800 Ω · 1.000 µF · 0 mH</text>
+    <text x="28" y="944" fill="#6b665c">闭式 1.8000 ms · 拟合 1.8000 ms · 0.034%</text>
+  </g>
+  <text x="520" y="990" font-size="12" font-weight="700" fill="#1d1b18">失败计数：0</text>
+  <text x="20" y="990" font-size="11" fill="#6b665c">scrollWidth ≤ clientWidth（768 视口无横向滚动条）</text>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "name": "dianlu-sim-reference",
+  "private": true,
+  "version": "1.0.0",
+  "description": "13583 电路仿真题包 · 参考成品（Vite 5 + TypeScript 5 + Canvas 2D，五层结构）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "playwright test --project=main --reporter=line",
+    "test:alt1": "playwright test --project=alt1 --reporter=line",
+    "test:unit": "vitest run",
+    "check:rubric": "tsx tools/check_rubric.ts",
+    "check:map": "tsx tools/check_requirement_map.ts",
+    "oracle": "python3 tools/oracle.py --check"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/node": "22.10.2",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "vite": "5.4.11",
+    "vitest": "2.1.8"
+  }
+}

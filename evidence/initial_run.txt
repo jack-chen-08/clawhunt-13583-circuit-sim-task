@@ -1,0 +1,44 @@
+$ cd /mnt/c/Users/X/Desktop/交付/交付_13583/03_reference && node tools/probe_state.mjs http://127.0.0.1:4191/
+（HOME=/home/ubuntuuser，退出码 0，耗时 13.3 秒）
+
+{
+  "url": "http://127.0.0.1:4191/",
+  "http_status": 200,
+  "contracts": {
+    "exists": false,
+    "ready": false,
+    "setState": false,
+    "applyPreset": false,
+    "play": false,
+    "pause": false,
+    "stepOnce": false,
+    "reset": false,
+    "samples": false,
+    "series": false,
+    "runLive": false,
+    "ladder": false,
+    "perf": false,
+    "roundTrip": false,
+    "errorCsv": false,
+    "sampleCsv": false,
+    "stimulusCsv": false,
+    "sampleRows": false,
+    "compareRows": false,
+    "formulaHtml": false,
+    "tableNoteHtml": false,
+    "stimulusWithSeed": false,
+    "precision": false,
+    "waveGeo": false,
+    "kclGeo": false,
+    "dom": {
+      "panel": true,
+      "canvas": true,
+      "errorTableBody": true,
+      "compareBody": true
+    }
+  },
+  "contract_keys_present": 0,
+  "ready": false,
+  "canvas_ink_pixels": 0,
+  "page_errors": []
+}

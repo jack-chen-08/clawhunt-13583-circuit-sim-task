@@ -1,0 +1,141 @@
+{
+  "base": "http://127.0.0.1:4173/",
+  "shots": {
+    "1280x800_full.png": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "readouts": [
+        "1.000 ms",
+        "5.000 V",
+        "—",
+        "—",
+        "5.000 mA",
+        "3.160 V",
+        "6.73e-16 A",
+        "2400 / 2400"
+      ],
+      "tableRows": 12,
+      "compareRows": 3,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "horizontalOverflow": false,
+      "panelBox": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 790
+      },
+      "canvasBox": {
+        "x": 320,
+        "y": 0,
+        "w": 960,
+        "h": 540
+      },
+      "errors": []
+    },
+    "768x1024_full.png": {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "readouts": [
+        "1.000 ms",
+        "5.000 V",
+        "—",
+        "—",
+        "5.000 mA",
+        "3.160 V",
+        "6.73e-16 A",
+        "2400 / 2400"
+      ],
+      "tableRows": 12,
+      "compareRows": 3,
+      "scrollW": 768,
+      "clientW": 768,
+      "horizontalOverflow": false,
+      "panelBox": {
+        "x": 0,
+        "y": 0,
+        "w": 768,
+        "h": 874
+      },
+      "canvasBox": {
+        "x": 0,
+        "y": 874,
+        "w": 768,
+        "h": 432
+      },
+      "errors": []
+    },
+    "1280_wave.png": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "readouts": [
+        "1.000 ms",
+        "5.000 V",
+        "—",
+        "—",
+        "5.000 mA",
+        "3.160 V",
+        "6.73e-16 A",
+        "2400 / 2400"
+      ],
+      "tableRows": 12,
+      "compareRows": 3,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "horizontalOverflow": false,
+      "panelBox": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 790
+      },
+      "canvasBox": {
+        "x": 320,
+        "y": 0,
+        "w": 960,
+        "h": 540
+      },
+      "errors": []
+    },
+    "1280_table.png": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "readouts": [
+        "1.000 ms",
+        "5.000 V",
+        "—",
+        "—",
+        "5.000 mA",
+        "3.160 V",
+        "6.73e-16 A",
+        "2400 / 2400"
+      ],
+      "tableRows": 12,
+      "compareRows": 3,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "horizontalOverflow": false,
+      "panelBox": {
+        "x": 0,
+        "y": -967,
+        "w": 320,
+        "h": 790
+      },
+      "canvasBox": {
+        "x": 320,
+        "y": -967,
+        "w": 960,
+        "h": 540
+      },
+      "errors": []
+    }
+  }
+}

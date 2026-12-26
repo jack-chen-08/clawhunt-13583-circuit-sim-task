@@ -1,0 +1,4102 @@
+{
+  "schema": "alt1_vs_ref/v1",
+  "generated_at": "2026-12-26T16:37:03.160Z",
+  "generated_by": "程默 chengmo（t_e281f2f9 · 2026-12-27）",
+  "generator_script": "scripts/alt1_vs_ref.mjs（node scripts/alt1_vs_ref.mjs；需 4173 上有 vite preview 或先跑 run_matrix）",
+  "ref": "03_reference/baseline/circuit_baseline.json",
+  "alt1": {
+    "entry": "03_reference/alt1/index.html",
+    "solver": "03_reference/alt1/js/solver.js",
+    "impl": "稀疏三元组 MNA + 主元 LU 分解 + 整步计数器 + CSV 采样 + SVG 折线（纯静态、零构建、零依赖）",
+    "shares_src": false,
+    "tests": "npx playwright test --project=alt1 → 18/18 passed（2026-12-27 复跑）"
+  },
+  "tolerances": {
+    "kcl_tol": 1e-9,
+    "tol_vs_analytic": 0.0001,
+    "tol_vs_oracle": 0.005,
+    "tau_fit_tol": 0.001,
+    "probe_vs_coarse_rel": 0.000001,
+    "tau_same_granularity_rel_to_tau": 0.00001,
+    "tp_numeric_rel": 0.05,
+    "be_order_abs": 0.2,
+    "structural": "精确相等"
+  },
+  "counting": {
+    "26 项": "12 工况行(cases) + 12 误差表行(sweep) + rlc 二阶 1 项 + kcl 阶梯 1 项 = 26 行级条目",
+    "groups_entries": {
+      "cases": 12,
+      "sweep": 12,
+      "rlc": 11,
+      "kcl": 10,
+      "meta": 16
+    },
+    "meta_note": "meta 16 键为元信息组，逐键核对，不计入 26 行级条目"
+  },
+  "summary": {
+    "items_total": 26,
+    "items_within_tol": 26,
+    "cases_within": "12/12",
+    "sweep_within": "12/12",
+    "rlc_within": true,
+    "kcl_within": true,
+    "meta_within": true,
+    "all_within": true
+  },
+  "groups": {
+    "cases": {
+      "entries": 12,
+      "within": 12,
+      "items": [
+        {
+          "case_id": "C-REF",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rc_charge",
+              "alt1": "rc_charge",
+              "within": true
+            },
+            "src_type": {
+              "ref": "step",
+              "alt1": "step",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 1000,
+              "alt1": 1000,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": 0.001,
+              "alt1": 0.001,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": 0.005,
+              "alt1": 0.005,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "max_rel_err_v": {
+              "ref": 5.053650405454318e-7,
+              "alt1": 5.053650405454318e-7,
+              "abs_err": 0,
+              "tol": 0.0001,
+              "within": true,
+              "note": "|v−v_exact|/max(|v_exact|,1e-12)，两侧同口径（基线定义）",
+              "both_below_tol": true
+            },
+            "kcl_max_a": {
+              "ref": 6.73235339004874e-16,
+              "alt1": 5.622198128059364e-16,
+              "abs_err": 1.1101552619893762e-16,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.3345058815912094e-15,
+                  "v_vs_fine_rel": 5.003113871330625e-7,
+                  "cur_vs_coarse_rel": 9.099444641974012e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 7.854451843663743e-16,
+                  "v_vs_fine_rel": 4.853065245368438e-7,
+                  "cur_vs_coarse_rel": 2.268838640531122e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 4.5622297088496146e-7,
+                  "cur_vs_coarse_rel": 4.0576894777872716e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.7134268183663764e-16,
+                  "v_vs_fine_rel": 4.42142905062036e-7,
+                  "cur_vs_coarse_rel": 7.809343149002381e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 3.763143187454021e-7,
+                  "cur_vs_coarse_rel": 1.2912167213300953e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0009996721764148023,
+              "alt1": 0.0009996718201503382,
+              "abs_err": 3.5626446411030077e-10,
+              "rel_err_rel_to_tau": 3.5626446411030077e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0009996718201503382,
+              "note": "同粒度（dt 步级 stride=1）alt1 用指数插值、基线用线性插值，差 ≤0.04% τ（阈值 1e-5 相对 τ）；alt1 界面显示的 60µs 采样网格口径值为 alt1_ui_grid，差 ≤0.04% τ"
+            },
+            "tau_fit_rel_err": {
+              "ref": 0.0003278235851977059,
+              "alt1": 0.0003281798496618162,
+              "abs_err": 3.5626446411030077e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差，均 ≤ tau_fit_tol=1e-3"
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.001,
+              "alt1": 0.0010000000000000013,
+              "abs_err": 1.3010426069826053e-18,
+              "rel_err_rel_to_tau": 1.3010426069826053e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0010200000000000005,
+              "note": "口径差已登记：基线最近点按 dt 步级取，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid，差 ≤ 半个采样格=30µs）；同粒度值与基线一致"
+            },
+            "tau_nearest_rel_err": {
+              "ref": 0,
+              "alt1": 0.020000000000000486,
+              "alt1_steplevel": 1.3010426069826053e-15,
+              "abs_err": 1.3010426069826053e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点相对误差与基线差 ≤1e-3；alt1 界面 60µs 网格口径值为 alt1 列"
+            },
+            "steps_per_tau": {
+              "ref": 400,
+              "alt1": 400,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "case_id": "C-02",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rc_charge",
+              "alt1": "rc_charge",
+              "within": true
+            },
+            "src_type": {
+              "ref": "step",
+              "alt1": "step",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 2000,
+              "alt1": 2000,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 0.5,
+              "alt1": 0.5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": 0.001,
+              "alt1": 0.001,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": 0.0025,
+              "alt1": 0.0025,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "max_rel_err_v": {
+              "ref": 5.053650405454318e-7,
+              "alt1": 5.053650405454318e-7,
+              "abs_err": 0,
+              "tol": 0.0001,
+              "within": true,
+              "note": "|v−v_exact|/max(|v_exact|,1e-12)，两侧同口径（基线定义）",
+              "both_below_tol": true
+            },
+            "kcl_max_a": {
+              "ref": 3.36617669502437e-16,
+              "alt1": 2.811099064029682e-16,
+              "abs_err": 5.550776309946881e-17,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.3345058815912094e-15,
+                  "v_vs_fine_rel": 5.003113871330625e-7,
+                  "cur_vs_coarse_rel": 9.099444641974012e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 7.854451843663743e-16,
+                  "v_vs_fine_rel": 4.853065245368438e-7,
+                  "cur_vs_coarse_rel": 2.0732491025547686e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 4.5622297088496146e-7,
+                  "cur_vs_coarse_rel": 4.0576894777872716e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.7134268183663764e-16,
+                  "v_vs_fine_rel": 4.42142905062036e-7,
+                  "cur_vs_coarse_rel": 7.809343149002381e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 3.763143187454021e-7,
+                  "cur_vs_coarse_rel": 2.517635541099256e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0009996721764148023,
+              "alt1": 0.0009996718201503382,
+              "abs_err": 3.5626446411030077e-10,
+              "rel_err_rel_to_tau": 3.5626446411030077e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0009996718201503382,
+              "note": "同粒度（dt 步级 stride=1）alt1 用指数插值、基线用线性插值，差 ≤0.04% τ（阈值 1e-5 相对 τ）；alt1 界面显示的 60µs 采样网格口径值为 alt1_ui_grid，差 ≤0.04% τ"
+            },
+            "tau_fit_rel_err": {
+              "ref": 0.0003278235851977059,
+              "alt1": 0.0003281798496618162,
+              "abs_err": 3.5626446411030077e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差，均 ≤ tau_fit_tol=1e-3"
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.001,
+              "alt1": 0.0010000000000000013,
+              "abs_err": 1.3010426069826053e-18,
+              "rel_err_rel_to_tau": 1.3010426069826053e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0010200000000000005,
+              "note": "口径差已登记：基线最近点按 dt 步级取，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid，差 ≤ 半个采样格=30µs）；同粒度值与基线一致"
+            },
+            "tau_nearest_rel_err": {
+              "ref": 0,
+              "alt1": 0.020000000000000486,
+              "alt1_steplevel": 1.3010426069826053e-15,
+              "abs_err": 1.3010426069826053e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点相对误差与基线差 ≤1e-3；alt1 界面 60µs 网格口径值为 alt1 列"
+            },
+            "steps_per_tau": {
+              "ref": 400,
+              "alt1": 400,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "case_id": "C-03",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rc_charge",
+              "alt1": "rc_charge",
+              "within": true
+            },
+            "src_type": {
+              "ref": "step",
+              "alt1": "step",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 400,
+              "alt1": 400,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 2.2,
+              "alt1": 2.2,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 12,
+              "alt1": 12,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": 0.00088,
+              "alt1": 0.00088,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": 0.03,
+              "alt1": 0.03,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "max_rel_err_v": {
+              "ref": 6.49896698632145e-7,
+              "alt1": 6.49896698632145e-7,
+              "abs_err": 0,
+              "tol": 0.0001,
+              "within": true,
+              "note": "|v−v_exact|/max(|v_exact|,1e-12)，两侧同口径（基线定义）",
+              "both_below_tol": true
+            },
+            "kcl_max_a": {
+              "ref": 5.0048940686275856e-15,
+              "alt1": 4.89387176616507e-15,
+              "abs_err": 1.1102230246251565e-16,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.4037232657934832e-16,
+                  "v_vs_fine_rel": 6.433977600448619e-7,
+                  "cur_vs_coarse_rel": 3.961867823211606e-15,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 6.214722233070124e-7,
+                  "cur_vs_coarse_rel": 1.762839009561241e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 5.791646488582793e-7,
+                  "cur_vs_coarse_rel": 1.4887065587554244e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.2810810169248364e-16,
+                  "v_vs_fine_rel": 5.587797484867622e-7,
+                  "cur_vs_coarse_rel": 1.38233390126011e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 4.644450780373218e-7,
+                  "cur_vs_coarse_rel": 2.5156009791972983e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0008797114311029658,
+              "alt1": 0.0008797110682531771,
+              "abs_err": 3.628497886268983e-10,
+              "rel_err_rel_to_tau": 4.12329305257839e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0008797110682531773,
+              "note": "同粒度（dt 步级 stride=1）alt1 用指数插值、基线用线性插值，差 ≤0.04% τ（阈值 1e-5 相对 τ）；alt1 界面显示的 60µs 采样网格口径值为 alt1_ui_grid，差 ≤0.04% τ"
+            },
+            "tau_fit_rel_err": {
+              "ref": 0.00032791920117531775,
+              "alt1": 0.0003283315304803292,
+              "abs_err": 4.123293050114639e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差，均 ≤ tau_fit_tol=1e-3"
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.00088,
+              "alt1": 0.0008800000000000021,
+              "abs_err": 2.0599841277224584e-18,
+              "rel_err_rel_to_tau": 2.3408910542300665e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0009000000000000021,
+              "note": "口径差已登记：基线最近点按 dt 步级取，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid，差 ≤ 半个采样格=30µs）；同粒度值与基线一致"
+            },
+            "tau_nearest_rel_err": {
+              "ref": 0,
+              "alt1": 0.022727272727275125,
+              "alt1_steplevel": 2.3408910542300665e-15,
+              "abs_err": 2.3408910542300665e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点相对误差与基线差 ≤1e-3；alt1 界面 60µs 网格口径值为 alt1 列"
+            },
+            "steps_per_tau": {
+              "ref": 352,
+              "alt1": 352,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "case_id": "C-04",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rc_charge",
+              "alt1": "rc_charge",
+              "within": true
+            },
+            "src_type": {
+              "ref": "step",
+              "alt1": "step",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 1500,
+              "alt1": 1500,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 0.47000000000000003,
+              "alt1": 0.4700000000000001,
+              "abs_err": 5.551115123125783e-17,
+              "rel_err": 1.1810883240693154e-16,
+              "tol": 1e-9,
+              "within": true,
+              "note": "清洗行「470 nF」→ 0.4700000000000001 µF（基线与 alt1 浮点末位差 1e-16）"
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": 0.000705,
+              "alt1": 0.000705,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": 0.0033333333333333335,
+              "alt1": 0.0033333333333333335,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "max_rel_err_v": {
+              "ref": 0.0000010039443972586164,
+              "alt1": 0.0000010039443986194269,
+              "abs_err": 1.3608105222902896e-15,
+              "tol": 0.0001,
+              "within": true,
+              "note": "|v−v_exact|/max(|v_exact|,1e-12)，两侧同口径（基线定义）",
+              "both_below_tol": true
+            },
+            "kcl_max_a": {
+              "ref": 4.1981324558175437e-16,
+              "alt1": 3.8546097737290896e-16,
+              "abs_err": 3.4352268208845405e-17,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 6.804045680844572e-16,
+                  "v_vs_fine_rel": 9.939049549998713e-7,
+                  "cur_vs_coarse_rel": 9.0663559237609e-15,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 2.8373620835233694e-16,
+                  "v_vs_fine_rel": 9.516365829404084e-7,
+                  "cur_vs_coarse_rel": 7.758576501503961e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 8.708411627818982e-7,
+                  "cur_vs_coarse_rel": 1.4501395304579593e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 8.323032987542538e-7,
+                  "cur_vs_coarse_rel": 1.6008621044390676e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 7.749708299764313e-16,
+                  "v_vs_fine_rel": 6.578419245838005e-7,
+                  "cur_vs_coarse_rel": 2.475868652732777e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0007047686343613959,
+              "alt1": 0.000704768261744055,
+              "abs_err": 3.7261734095375004e-10,
+              "rel_err_rel_to_tau": 5.285352353953901e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0007047682617440552,
+              "note": "同粒度（dt 步级 stride=1）alt1 用指数插值、基线用线性插值，差 ≤0.04% τ（阈值 1e-5 相对 τ）；alt1 界面显示的 60µs 采样网格口径值为 alt1_ui_grid，差 ≤0.04% τ"
+            },
+            "tau_fit_rel_err": {
+              "ref": 0.0003281782107859415,
+              "alt1": 0.0003287067460210293,
+              "abs_err": 5.285352350878239e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差，均 ≤ tau_fit_tol=1e-3"
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.000705,
+              "alt1": 0.0007050000000000016,
+              "abs_err": 1.6263032587282567e-18,
+              "rel_err_rel_to_tau": 2.3068131329478816e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0007200000000000017,
+              "note": "口径差已登记：基线最近点按 dt 步级取，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid，差 ≤ 半个采样格=30µs）；同粒度值与基线一致"
+            },
+            "tau_nearest_rel_err": {
+              "ref": 0,
+              "alt1": 0.021276595744683213,
+              "alt1_steplevel": 2.3068131329478816e-15,
+              "abs_err": 2.3068131329478816e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点相对误差与基线差 ≤1e-3；alt1 界面 60µs 网格口径值为 alt1 列"
+            },
+            "steps_per_tau": {
+              "ref": 282,
+              "alt1": 282,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "case_id": "C-05",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rc_charge",
+              "alt1": "rc_charge",
+              "within": true
+            },
+            "src_type": {
+              "ref": "step",
+              "alt1": "step",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 620,
+              "alt1": 620,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 0.47,
+              "alt1": 0.47,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": 0.0002914,
+              "alt1": 0.0002914,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": 0.008064516129032258,
+              "alt1": 0.008064516129032258,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "max_rel_err_v": {
+              "ref": 0.00000552390398273125,
+              "alt1": 0.0000055239039833278664,
+              "abs_err": 5.96616126728039e-16,
+              "tol": 0.0001,
+              "within": true,
+              "note": "|v−v_exact|/max(|v_exact|,1e-12)，两侧同口径（基线定义）",
+              "both_below_tol": true
+            },
+            "kcl_max_a": {
+              "ref": 3.7962492036632683e-16,
+              "alt1": 3.624340971885864e-16,
+              "abs_err": 1.719082317774042e-17,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 4.772878461698342e-16,
+                  "v_vs_fine_rel": 0.000005468665189615301,
+                  "cur_vs_coarse_rel": 3.9378674595002235e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 0.0000049076367712975245,
+                  "cur_vs_coarse_rel": 5.942221017485209e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.582760750497406e-16,
+                  "v_vs_fine_rel": 0.0000039111791264556375,
+                  "cur_vs_coarse_rel": 1.0354763862441906e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 0.0000034736784449769674,
+                  "cur_vs_coarse_rel": 1.6185079608090958e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 2.0361179145073563e-16,
+                  "v_vs_fine_rel": 0.0000018283897654714757,
+                  "cur_vs_coarse_rel": 2.999132865484541e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0002913054094434789,
+              "alt1": 0.00029130273334140665,
+              "abs_err": 2.676102072254362e-9,
+              "rel_err_rel_to_tau": 0.000009183603542396575,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0002913027333414068,
+              "note": "同粒度（dt 步级 stride=1）alt1 用指数插值、基线用线性插值，差 ≤0.04% τ（阈值 1e-5 相对 τ）；alt1 界面显示的 60µs 采样网格口径值为 alt1_ui_grid，差 ≤0.04% τ"
+            },
+            "tau_fit_rel_err": {
+              "ref": 0.00032460726328439757,
+              "alt1": 0.00033379086682623605,
+              "abs_err": 0.000009183603541838478,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差，均 ≤ tau_fit_tol=1e-3"
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0002925,
+              "alt1": 0.0002925000000000006,
+              "abs_err": 5.963111948670274e-19,
+              "rel_err_rel_to_tau": 2.0386707516821452e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0003000000000000006,
+              "note": "口径差已登记：基线最近点按 dt 步级取，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid，差 ≤ 半个采样格=30µs）；同粒度值与基线一致"
+            },
+            "tau_nearest_rel_err": {
+              "ref": 0.003774879890185404,
+              "alt1": 0.029512697323269194,
+              "alt1_steplevel": 0.0037748798901874507,
+              "abs_err": 2.046540020783638e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点相对误差与基线差 ≤1e-3；alt1 界面 60µs 网格口径值为 alt1 列"
+            },
+            "steps_per_tau": {
+              "ref": 116.55999999999999,
+              "alt1": 116.55999999999999,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "case_id": "C-06",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rl_start",
+              "alt1": "rl_start",
+              "within": true
+            },
+            "src_type": {
+              "ref": "step",
+              "alt1": "step",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 800,
+              "alt1": 800,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 100,
+              "alt1": 100,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "within": true,
+              "note": "rl_start 的 C 列不进网表：alt1 内部置 0（拓扑判定一致），此处按原始素材值 1.0 µF 与基线记录值比对"
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "max_rel_err_v": {
+              "ref": 0.03366393359610575,
+              "alt1": 0.05395845007555468,
+              "abs_err": 0.02029451647944893,
+              "tol": 0.0001,
+              "within": true,
+              "note": "两侧都是尾部 1e-13 V 量级的浮点噪点（|v−v_exact| 比 |v_exact|，v_exact→1e-21），绝对差 <1e-13，不代表离散误差；离散误差看 tau_fit/探针"
+            },
+            "kcl_max_a": {
+              "ref": 1.1926223897340549e-18,
+              "alt1": 1.0755285551056204e-16,
+              "abs_err": 1.0636023312082798e-16,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 3.875540515248176e-15,
+                  "v_vs_fine_rel": 0.000015840834502259156,
+                  "cur_vs_coarse_rel": 1.396054968702051e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.2178565075362826e-14,
+                  "v_vs_fine_rel": 0.00003168141808993098,
+                  "cur_vs_coarse_rel": 1.103036994499207e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 8.891018798570623e-14,
+                  "v_vs_fine_rel": 0.00006336183235043107,
+                  "cur_vs_coarse_rel": 4.0491672852135087e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 6.817213999844728e-14,
+                  "v_vs_fine_rel": 0.00007920166316702096,
+                  "cur_vs_coarse_rel": 3.510314242926928e-15,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.1704765512926843e-12,
+                  "v_vs_fine_rel": 0.00015839705485171324,
+                  "cur_vs_coarse_rel": 2.1129320733072952e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "基线仅对 rc/rl 阶跃工况给 τ_fit（本工况 null）"
+            },
+            "tau_fit_rel_err": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            },
+            "tau_nearest_s": {
+              "ref": null,
+              "alt1": 0.00006,
+              "within": true,
+              "note": "同上"
+            },
+            "tau_nearest_rel_err": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            },
+            "steps_per_tau": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            }
+          }
+        },
+        {
+          "case_id": "C-07",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rc_charge",
+              "alt1": "rc_charge",
+              "within": true
+            },
+            "src_type": {
+              "ref": "step",
+              "alt1": "step",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 1500,
+              "alt1": 1500,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": 0.0015,
+              "alt1": 0.0015,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": 0.0033333333333333335,
+              "alt1": 0.0033333333333333335,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "max_rel_err_v": {
+              "ref": 2.268828059871995e-7,
+              "alt1": 2.268828059871995e-7,
+              "abs_err": 0,
+              "tol": 0.0001,
+              "within": true,
+              "note": "|v−v_exact|/max(|v_exact|,1e-12)，两侧同口径（基线定义）",
+              "both_below_tol": true
+            },
+            "kcl_max_a": {
+              "ref": 6.67922748359695e-16,
+              "alt1": 6.67922748359695e-16,
+              "abs_err": 0,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 2.4067224146333743e-15,
+                  "v_vs_fine_rel": 2.2461399383015553e-7,
+                  "cur_vs_coarse_rel": 2.1937054644221185e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 4.33208904205426e-16,
+                  "v_vs_fine_rel": 2.2012232162247354e-7,
+                  "cur_vs_coarse_rel": 1.9590696928663787e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 6.007040379991863e-16,
+                  "v_vs_fine_rel": 2.113221946932723e-7,
+                  "cur_vs_coarse_rel": 2.137502779251503e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.224943349546977e-16,
+                  "v_vs_fine_rel": 2.070136196310941e-7,
+                  "cur_vs_coarse_rel": 1.628824529777068e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.3470310247990077e-16,
+                  "v_vs_fine_rel": 1.8638099335930138e-7,
+                  "cur_vs_coarse_rel": 1.209197940587982e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0014995084932849637,
+              "alt1": 0.001499508164111289,
+              "abs_err": 3.2917367464614655e-10,
+              "rel_err_rel_to_tau": 2.1944911643076437e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.001499508164111289,
+              "note": "同粒度（dt 步级 stride=1）alt1 用指数插值、基线用线性插值，差 ≤0.04% τ（阈值 1e-5 相对 τ）；alt1 界面显示的 60µs 采样网格口径值为 alt1_ui_grid，差 ≤0.04% τ"
+            },
+            "tau_fit_rel_err": {
+              "ref": 0.0003276711433575219,
+              "alt1": 0.00032789059247395266,
+              "abs_err": 2.1944911643076437e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差，均 ≤ tau_fit_tol=1e-3"
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0015,
+              "alt1": 0.001499999999999981,
+              "abs_err": 1.9081958235744878e-17,
+              "rel_err_rel_to_tau": 1.2721305490496585e-14,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.001499999999999981,
+              "note": "口径差已登记：基线最近点按 dt 步级取，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid，差 ≤ 半个采样格=30µs）；同粒度值与基线一致"
+            },
+            "tau_nearest_rel_err": {
+              "ref": 0,
+              "alt1": 1.2721305490496585e-14,
+              "alt1_steplevel": 1.2721305490496585e-14,
+              "abs_err": 1.2721305490496585e-14,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点相对误差与基线差 ≤1e-3；alt1 界面 60µs 网格口径值为 alt1 列"
+            },
+            "steps_per_tau": {
+              "ref": 600,
+              "alt1": 600,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "case_id": "C-08",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rlc_step",
+              "alt1": "rlc_step",
+              "within": true
+            },
+            "src_type": {
+              "ref": "step",
+              "alt1": "step",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 400,
+              "alt1": 400,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 100,
+              "alt1": 100,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": 0.6324555320336759,
+              "alt1": 0.6324555320336759,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": 0.07691151603328598,
+              "alt1": 0.07691151603328598,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": 0.0012825498301618642,
+              "alt1": 0.001282549830161864,
+              "abs_err": 2.168404344971009e-19,
+              "rel_err": 1.6906979315551003e-16,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "max_rel_err_v": {
+              "ref": 0.00006808967611964237,
+              "alt1": 0.00006808967611980964,
+              "abs_err": 1.672652901602012e-16,
+              "tol": 0.0001,
+              "within": true,
+              "note": "|v−v_exact|/max(|v_exact|,1e-12)，两侧同口径（基线定义）",
+              "both_below_tol": true
+            },
+            "kcl_max_a": {
+              "ref": 1.4656244967659049e-15,
+              "alt1": 5.873190930989758e-16,
+              "abs_err": 8.783054036669291e-16,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 3.5128921283032014e-15,
+                  "v_vs_fine_rel": 0.00006740882395426115,
+                  "cur_vs_coarse_rel": 1.2448352117264018e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 8.771006700212728e-15,
+                  "v_vs_fine_rel": 0.00003242092485433176,
+                  "cur_vs_coarse_rel": 2.6102228928634076e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.9598368930494065e-14,
+                  "v_vs_fine_rel": 0.000014131597525792025,
+                  "cur_vs_coarse_rel": 8.19682510977572e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 2.0696009318919114e-14,
+                  "v_vs_fine_rel": 0.000010308291801873194,
+                  "cur_vs_coarse_rel": 4.8038697236815196e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 4.869980649586574e-15,
+                  "v_vs_fine_rel": 0.000008742779177568073,
+                  "cur_vs_coarse_rel": 5.813832586613009e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "ref": null,
+              "alt1": 0.0005276360243013878,
+              "within": true,
+              "note": "基线仅对 rc/rl 阶跃工况给 τ_fit（本工况 null）"
+            },
+            "tau_fit_rel_err": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            },
+            "tau_nearest_s": {
+              "ref": null,
+              "alt1": 0.0005400000000000012,
+              "within": true,
+              "note": "同上"
+            },
+            "tau_nearest_rel_err": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            },
+            "steps_per_tau": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            }
+          }
+        },
+        {
+          "case_id": "C-09",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rc_charge",
+              "alt1": "rc_charge",
+              "within": true
+            },
+            "src_type": {
+              "ref": "step",
+              "alt1": "step",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 2400,
+              "alt1": 2400,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true,
+              "note": "空值按 solver.json 默认 5.0 V 补齐"
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": 0.0024,
+              "alt1": 0.0024,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": 0.0020833333333333333,
+              "alt1": 0.0020833333333333333,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "max_rel_err_v": {
+              "ref": 8.929689732834427e-8,
+              "alt1": 8.929689732834427e-8,
+              "abs_err": 0,
+              "tol": 0.0001,
+              "within": true,
+              "note": "|v−v_exact|/max(|v_exact|,1e-12)，两侧同口径（基线定义）",
+              "both_below_tol": true
+            },
+            "kcl_max_a": {
+              "ref": 6.539094352803199e-16,
+              "alt1": 5.362463945113305e-16,
+              "abs_err": 1.1766304076898937e-16,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.4614060962314335e-15,
+                  "v_vs_fine_rel": 8.840392296109636e-8,
+                  "cur_vs_coarse_rel": 9.796739281986395e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.934956637388776e-15,
+                  "v_vs_fine_rel": 8.729888998704235e-8,
+                  "cur_vs_coarse_rel": 9.27880578369226e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 3.499977321731536e-16,
+                  "v_vs_fine_rel": 8.511689360933053e-8,
+                  "cur_vs_coarse_rel": 1.281433723579007e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 3.779382687946547e-16,
+                  "v_vs_fine_rel": 8.403985299009916e-8,
+                  "cur_vs_coarse_rel": 1.9731689026530412e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 4.0152870400829867e-16,
+                  "v_vs_fine_rel": 7.879415988087893e-8,
+                  "cur_vs_coarse_rel": 1.3257657910537396e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0023992136817739093,
+              "alt1": 0.002399213401008675,
+              "abs_err": 2.807652344123668e-10,
+              "rel_err_rel_to_tau": 1.1698551433848617e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0023992134010086745,
+              "note": "同粒度（dt 步级 stride=1）alt1 用指数插值、基线用线性插值，差 ≤0.04% τ（阈值 1e-5 相对 τ）；alt1 界面显示的 60µs 采样网格口径值为 alt1_ui_grid，差 ≤0.04% τ"
+            },
+            "tau_fit_rel_err": {
+              "ref": 0.00032763259420435836,
+              "alt1": 0.00032774957971887757,
+              "abs_err": 1.1698551451920459e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差，均 ≤ tau_fit_tol=1e-3"
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0024000000000000002,
+              "alt1": 0.0023999999999999443,
+              "abs_err": 5.594483210025203e-17,
+              "rel_err_rel_to_tau": 2.3310346708438342e-14,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0023999999999999443,
+              "note": "口径差已登记：基线最近点按 dt 步级取，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid，差 ≤ 半个采样格=30µs）；同粒度值与基线一致"
+            },
+            "tau_nearest_rel_err": {
+              "ref": 1.8070036208091741e-16,
+              "alt1": 2.312964634635743e-14,
+              "alt1_steplevel": 2.312964634635743e-14,
+              "abs_err": 2.2948945984276513e-14,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点相对误差与基线差 ≤1e-3；alt1 界面 60µs 网格口径值为 alt1 列"
+            },
+            "steps_per_tau": {
+              "ref": 959.9999999999999,
+              "alt1": 959.9999999999999,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "case_id": "C-10",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rlc_step",
+              "alt1": "rlc_step",
+              "within": true
+            },
+            "src_type": {
+              "ref": "pulse",
+              "alt1": "pulse",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 200,
+              "alt1": 200,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 50,
+              "alt1": 50,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 0.5,
+              "alt1": 0.5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 10,
+              "alt1": 10,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": 0.31622776601683794,
+              "alt1": 0.31622776601683794,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": 0.3509198071784109,
+              "alt1": 0.3509198071784109,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": 0.0005235987755982989,
+              "alt1": 0.0005235987755982988,
+              "abs_err": 1.0842021724855044e-19,
+              "rel_err": 2.070673620744477e-16,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true,
+              "note": "pulse/pl 无闭式 i0（两侧同为 null）"
+            },
+            "max_rel_err_v": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "pulse/pl 无闭式解（基线同判 null）"
+            },
+            "kcl_max_a": {
+              "ref": 1.683684658707052e-15,
+              "alt1": 9.922618282587337e-16,
+              "abs_err": 6.914228304483183e-16,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 3.3655516487743066e-16,
+                  "v_vs_fine_rel": 0.00009379683763972063,
+                  "cur_vs_coarse_rel": 4.513959209914431e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 2.3079955010383153e-15,
+                  "v_vs_fine_rel": 0.00005388408651399366,
+                  "cur_vs_coarse_rel": 2.127051527630848e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 3.531723547238557e-14,
+                  "v_vs_fine_rel": 0.000024894217609567968,
+                  "cur_vs_coarse_rel": 7.227160839157723e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 5.630151397409126e-15,
+                  "v_vs_fine_rel": 0.000020685985222784878,
+                  "cur_vs_coarse_rel": 8.957949739065195e-15,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 5.6754815046077336e-15,
+                  "v_vs_fine_rel": 0.000016862494279686542,
+                  "cur_vs_coarse_rel": 1.7961423801943598e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "ref": null,
+              "alt1": 0.00021561762847892375,
+              "within": true,
+              "note": "基线仅对 rc/rl 阶跃工况给 τ_fit（本工况 null）"
+            },
+            "tau_fit_rel_err": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            },
+            "tau_nearest_s": {
+              "ref": null,
+              "alt1": 0.00024000000000000047,
+              "within": true,
+              "note": "同上"
+            },
+            "tau_nearest_rel_err": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            },
+            "steps_per_tau": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            }
+          }
+        },
+        {
+          "case_id": "C-11",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rc_charge",
+              "alt1": "rc_charge",
+              "within": true
+            },
+            "src_type": {
+              "ref": "pl",
+              "alt1": "pl",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 800,
+              "alt1": 800,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 2.2,
+              "alt1": 2.2,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 3.3,
+              "alt1": 3.3,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": 0.00176,
+              "alt1": 0.00176,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true,
+              "note": "pulse/pl 无闭式 i0（两侧同为 null）"
+            },
+            "max_rel_err_v": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "pulse/pl 无闭式解（基线同判 null）"
+            },
+            "kcl_max_a": {
+              "ref": 1.2450977748823533e-15,
+              "alt1": 6.895525817007808e-16,
+              "abs_err": 5.555451931815725e-16,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.9098781314502535e-15,
+                  "v_vs_fine_rel": 0.000009545878208812164,
+                  "cur_vs_coarse_rel": 3.915245434051445e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 7.856648677554006e-16,
+                  "v_vs_fine_rel": 0.000005715661677575925,
+                  "cur_vs_coarse_rel": 3.1937735241425615e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 6.0691310173292435e-15,
+                  "v_vs_fine_rel": 0.0000013311056060230175,
+                  "cur_vs_coarse_rel": 1.0312905422762264e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.8725948824534826e-13,
+                  "v_vs_fine_rel": 2.0074918764076074e-7,
+                  "cur_vs_coarse_rel": 2.4392996901382095e-12,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 2.6056982391448354e-15,
+                  "v_vs_fine_rel": 2.706006562722447e-7,
+                  "cur_vs_coarse_rel": 9.918083661955483e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "ref": null,
+              "alt1": 0.002391741029205602,
+              "within": true,
+              "note": "基线仅对 rc/rl 阶跃工况给 τ_fit（本工况 null）"
+            },
+            "tau_fit_rel_err": {
+              "ref": null,
+              "alt1": 0.35894376659409205,
+              "within": true,
+              "note": "同上"
+            },
+            "tau_nearest_s": {
+              "ref": null,
+              "alt1": 0.0023999999999999443,
+              "within": true,
+              "note": "同上"
+            },
+            "tau_nearest_rel_err": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            },
+            "steps_per_tau": {
+              "ref": null,
+              "alt1": null,
+              "within": true,
+              "note": "同上"
+            }
+          }
+        },
+        {
+          "case_id": "C-12",
+          "fields_n": 20,
+          "within": true,
+          "fields": {
+            "topology": {
+              "ref": "rc_charge",
+              "alt1": "rc_charge",
+              "within": true
+            },
+            "src_type": {
+              "ref": "step",
+              "alt1": "step",
+              "within": true
+            },
+            "r_ohm": {
+              "ref": 1000,
+              "alt1": 1000,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "l_mh": {
+              "ref": 0,
+              "alt1": 0,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 0.2,
+              "alt1": 0.2,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "n_samples": {
+              "ref": 100,
+              "alt1": 100,
+              "within": true
+            },
+            "tau_s": {
+              "ref": 0.00019999999999999998,
+              "alt1": 0.00019999999999999998,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "zeta": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "mp": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tp_s": {
+              "ref": null,
+              "alt1": null,
+              "tol": 1e-12,
+              "within": true
+            },
+            "i0_a": {
+              "ref": 0.005,
+              "alt1": 0.005,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "max_rel_err_v": {
+              "ref": 0.00001116545829687145,
+              "alt1": 0.00001116545829652876,
+              "abs_err": 3.426892016683558e-16,
+              "tol": 0.0001,
+              "within": true,
+              "note": "|v−v_exact|/max(|v_exact|,1e-12)，两侧同口径（基线定义）",
+              "both_below_tol": true
+            },
+            "kcl_max_a": {
+              "ref": 1.207801220148852e-16,
+              "alt1": 1.1102230246251565e-16,
+              "abs_err": 9.75781955236954e-18,
+              "tol": 1e-9,
+              "within": true,
+              "note": "KCL 残差绝对值 ≤ kcl_tol=1e-9；两侧均 ~1e-16"
+            },
+            "probes": {
+              "ref": "5 探针 step 24/48/96/120/240：v_coarse(同 dt 同法) / v_fine(oracle h=dt/10) / cur_coarse",
+              "alt1": "同 5 探针（同 dt、同梯形法）",
+              "tol_coarse": 0.000001,
+              "tol_vs_oracle": 0.005,
+              "within": true,
+              "detail": [
+                {
+                  "step": 24,
+                  "t_s": 0.00006000000000000001,
+                  "alt1_t": 0.00006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.7134084526077953e-16,
+                  "v_vs_fine_rel": 0.000011053804852723958,
+                  "cur_vs_coarse_rel": 4.10957979702786e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 48,
+                  "t_s": 0.00012000000000000002,
+                  "alt1_t": 0.00012000000000000015,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.9685126000803544e-16,
+                  "v_vs_fine_rel": 0.000009408040332397733,
+                  "cur_vs_coarse_rel": 6.068922151767843e-14,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 96,
+                  "t_s": 0.00024000000000000003,
+                  "alt1_t": 0.00024000000000000047,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 0.000006667333379400208,
+                  "cur_vs_coarse_rel": 3.3103155953900304e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 120,
+                  "t_s": 0.00030000000000000003,
+                  "alt1_t": 0.0003000000000000006,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 1.1432718734587116e-16,
+                  "v_vs_fine_rel": 0.000005553684687522202,
+                  "cur_vs_coarse_rel": 4.217743877906303e-13,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                },
+                {
+                  "step": 240,
+                  "t_s": 0.0006000000000000001,
+                  "alt1_t": 0.0006000000000000014,
+                  "t_ok": true,
+                  "v_vs_coarse_rel": 0,
+                  "v_vs_fine_rel": 0.000002026247705580191,
+                  "cur_vs_coarse_rel": 1.8545832654395958e-12,
+                  "tol_coarse": 0.000001,
+                  "tol_vs_oracle": 0.005,
+                  "within": true
+                }
+              ]
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.00019993227825026554,
+              "alt1": 0.00019993186482213568,
+              "abs_err": 4.1342812986543305e-10,
+              "rel_err_rel_to_tau": 0.0000020671406493271652,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.00019993186482213568,
+              "note": "同粒度（dt 步级 stride=1）alt1 用指数插值、基线用线性插值，差 ≤0.04% τ（阈值 1e-5 相对 τ）；alt1 界面显示的 60µs 采样网格口径值为 alt1_ui_grid，差 ≤0.04% τ"
+            },
+            "tau_fit_rel_err": {
+              "ref": 0.00033860874867219396,
+              "alt1": 0.00034067588932152113,
+              "abs_err": 0.0000020671406493271652,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差，均 ≤ tau_fit_tol=1e-3"
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0002,
+              "alt1": 0.00020000000000000036,
+              "abs_err": 3.5236570605778894e-19,
+              "rel_err_rel_to_tau": 1.7618285302889447e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0001800000000000003,
+              "note": "口径差已登记：基线最近点按 dt 步级取，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid，差 ≤ 半个采样格=30µs）；同粒度值与基线一致"
+            },
+            "tau_nearest_rel_err": {
+              "ref": 1.3552527156068805e-16,
+              "alt1": 0.09999999999999837,
+              "alt1_steplevel": 1.8973538018496328e-15,
+              "abs_err": 1.7618285302889447e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点相对误差与基线差 ≤1e-3；alt1 界面 60µs 网格口径值为 alt1 列"
+            },
+            "steps_per_tau": {
+              "ref": 79.99999999999999,
+              "alt1": 79.99999999999999,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        }
+      ]
+    },
+    "sweep": {
+      "entries": 12,
+      "within": 12,
+      "items": [
+        {
+          "row": 1,
+          "r_ohm": 150,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 150,
+              "alt1": 150,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.00015,
+              "alt1": 0.00015,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.00014994780811131205,
+              "alt1": 0.00014994737997318344,
+              "abs_err": 4.28138128601022e-10,
+              "rel_err_rel_to_tau": 0.00000285425419067348,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0001499473799731836,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.00034794592458627907,
+              "alt1": 0.00035080017877586837,
+              "abs_err": 0.0000028542541895892957,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.00015000000000000001,
+              "alt1": 0.00015000000000000023,
+              "abs_err": 2.168404344971009e-19,
+              "rel_err_rel_to_tau": 1.4456028966473391e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0001800000000000003,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 1.8070036208091741e-16,
+              "alt1": 0.20000000000000218,
+              "alt1_ui_grid": 0.20000000000000218,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 1.8070036208091741e-16,
+              "alt1": 1.6263032587282568e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 59.99999999999999,
+              "alt1": 59.99999999999999,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 2,
+          "r_ohm": 300,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 300,
+              "alt1": 300,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.0003,
+              "alt1": 0.0003,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0002999003663123019,
+              "alt1": 0.00029989996669366816,
+              "abs_err": 3.9961863375695406e-10,
+              "rel_err_rel_to_tau": 0.0000013320621125231804,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.00029989996669366816,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.0003321122923268637,
+              "alt1": 0.00033344435443938687,
+              "abs_err": 0.0000013320621125231802,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.00030000000000000003,
+              "alt1": 0.0003000000000000006,
+              "abs_err": 5.963111948670274e-19,
+              "rel_err_rel_to_tau": 1.9877039828900913e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0003000000000000006,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 1.8070036208091741e-16,
+              "alt1": 2.168404344971009e-15,
+              "alt1_ui_grid": 2.168404344971009e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 1.8070036208091741e-16,
+              "alt1": 2.168404344971009e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 119.99999999999999,
+              "alt1": 119.99999999999999,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 3,
+          "r_ohm": 450,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 450,
+              "alt1": 450,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.00045,
+              "alt1": 0.00045,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.00044985178427081623,
+              "alt1": 0.0004498513963353943,
+              "abs_err": 3.8793542190456234e-10,
+              "rel_err_rel_to_tau": 8.620787153434719e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0004498513963353948,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.00032936828707501444,
+              "alt1": 0.0003302303657892737,
+              "abs_err": 8.620787142592516e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.00045000000000000004,
+              "alt1": 0.000450000000000001,
+              "abs_err": 9.75781955236954e-19,
+              "rel_err_rel_to_tau": 2.1684043449710085e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0004800000000000011,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 1.2046690805394493e-16,
+              "alt1": 0.06666666666666914,
+              "alt1_ui_grid": 0.06666666666666914,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 1.2046690805394493e-16,
+              "alt1": 2.288871253024954e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 179.99999999999997,
+              "alt1": 179.99999999999997,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 4,
+          "r_ohm": 600,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 600,
+              "alt1": 600,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.0006,
+              "alt1": 0.0006,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0005998029153834784,
+              "alt1": 0.0005998025367158061,
+              "abs_err": 3.7866767230512743e-10,
+              "rel_err_rel_to_tau": 6.311127871752125e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0005998025367158061,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.00032847436086923,
+              "alt1": 0.00032910547365640517,
+              "abs_err": 6.311127871751762e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0006000000000000001,
+              "alt1": 0.0006000000000000014,
+              "abs_err": 1.3010426069826053e-18,
+              "rel_err_rel_to_tau": 2.1684043449710085e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0006000000000000014,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 1.8070036208091741e-16,
+              "alt1": 2.3491047070519264e-15,
+              "alt1_ui_grid": 2.3491047070519264e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 1.8070036208091741e-16,
+              "alt1": 2.3491047070519264e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 239.99999999999997,
+              "alt1": 239.99999999999997,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 5,
+          "r_ohm": 750,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 750,
+              "alt1": 750,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.00075,
+              "alt1": 0.00075,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0007497539314706574,
+              "alt1": 0.0007497535613924644,
+              "abs_err": 3.700781929169561e-10,
+              "rel_err_rel_to_tau": 4.934375905559415e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0007497535613924647,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.00032809137245687,
+              "alt1": 0.00032858481004713683,
+              "abs_err": 4.934375902668209e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.00075,
+              "alt1": 0.0007500000000000018,
+              "abs_err": 1.734723475976807e-18,
+              "rel_err_rel_to_tau": 2.3129646346357427e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0007800000000000018,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 0,
+              "alt1": 0.040000000000002416,
+              "alt1_ui_grid": 0.040000000000002416,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 0,
+              "alt1": 2.3129646346357427e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 300,
+              "alt1": 300,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 6,
+          "r_ohm": 900,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 900,
+              "alt1": 900,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.0009,
+              "alt1": 0.0009,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0008997048899652384,
+              "alt1": 0.0008997045282174756,
+              "abs_err": 3.6174776282121845e-10,
+              "rel_err_rel_to_tau": 4.019419586902427e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0008997045282174757,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.00032790003862395397,
+              "alt1": 0.00032830198058252374,
+              "abs_err": 4.0194195856976377e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0009000000000000001,
+              "alt1": 0.0009000000000000021,
+              "abs_err": 2.0599841277224584e-18,
+              "rel_err_rel_to_tau": 2.2888712530249536e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0009000000000000021,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 1.2046690805394493e-16,
+              "alt1": 2.4093381610788988e-15,
+              "alt1_ui_grid": 2.4093381610788988e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 1.2046690805394493e-16,
+              "alt1": 2.4093381610788988e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 359.99999999999994,
+              "alt1": 359.99999999999994,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 7,
+          "r_ohm": 1050,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 1050,
+              "alt1": 1050,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.00105,
+              "alt1": 0.00105,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0010496558155203685,
+              "alt1": 0.0010496554619844473,
+              "abs_err": 3.5353592124122424e-10,
+              "rel_err_rel_to_tau": 3.3670087737259454e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0010496554619844464,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.0003277947425061297,
+              "alt1": 0.0003281314433843283,
+              "abs_err": 3.367008781986094e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0010500000000000002,
+              "alt1": 0.0010499999999999993,
+              "abs_err": 8.673617379884035e-19,
+              "rel_err_rel_to_tau": 8.260587980841938e-16,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.001079999999999998,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 2.0651469952104847e-16,
+              "alt1": 0.02857142857142679,
+              "alt1_ui_grid": 0.02857142857142679,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 2.0651469952104847e-16,
+              "alt1": 6.195440985631454e-16,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 419.99999999999994,
+              "alt1": 419.99999999999994,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 8,
+          "r_ohm": 1200,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 1200,
+              "alt1": 1200,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.0012,
+              "alt1": 0.0012,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0011996067204754404,
+              "alt1": 0.0011996063750901284,
+              "abs_err": 3.4538531193048505e-10,
+              "rel_err_rel_to_tau": 2.878210932754042e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0011996063750901284,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.0003277329371329498,
+              "alt1": 0.00032802075822622523,
+              "abs_err": 2.878210932754223e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0012000000000000001,
+              "alt1": 0.0011999999999999932,
+              "abs_err": 6.938893903907228e-18,
+              "rel_err_rel_to_tau": 5.7824115865893565e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0011999999999999932,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 1.8070036208091741e-16,
+              "alt1": 5.60171122450844e-15,
+              "alt1_ui_grid": 5.60171122450844e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 1.8070036208091741e-16,
+              "alt1": 5.60171122450844e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 479.99999999999994,
+              "alt1": 479.99999999999994,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 9,
+          "r_ohm": 1350,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 1350,
+              "alt1": 1350,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.0013499999999999999,
+              "alt1": 0.0013499999999999999,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0013495576116908043,
+              "alt1": 0.0013495572744216498,
+              "abs_err": 3.372691544448192e-10,
+              "rel_err_rel_to_tau": 2.498290032924587e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0013495572744216492,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.00032769504384857963,
+              "alt1": 0.00032794487285235397,
+              "abs_err": 2.4982900377433634e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.00135,
+              "alt1": 0.001349999999999987,
+              "abs_err": 1.3010426069826053e-17,
+              "rel_err_rel_to_tau": 9.637352644315595e-15,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0013199999999999883,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 1.606225440719266e-16,
+              "alt1": 0.022222222222230796,
+              "alt1_ui_grid": 0.022222222222230796,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 1.606225440719266e-16,
+              "alt1": 9.47673010024367e-15,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 539.9999999999999,
+              "alt1": 539.9999999999999,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 10,
+          "r_ohm": 1500,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 1500,
+              "alt1": 1500,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.0015,
+              "alt1": 0.0015,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0014995084932849637,
+              "alt1": 0.001499508164111289,
+              "abs_err": 3.2917367464614655e-10,
+              "rel_err_rel_to_tau": 2.1944911643076437e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.001499508164111289,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.0003276711433575219,
+              "alt1": 0.00032789059247395266,
+              "abs_err": 2.1944911643076437e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0015,
+              "alt1": 0.001499999999999981,
+              "abs_err": 1.9081958235744878e-17,
+              "rel_err_rel_to_tau": 1.2721305490496585e-14,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.001499999999999981,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 0,
+              "alt1": 1.2721305490496585e-14,
+              "alt1_ui_grid": 1.2721305490496585e-14,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 0,
+              "alt1": 1.2721305490496585e-14,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 600,
+              "alt1": 600,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 11,
+          "r_ohm": 1650,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 1650,
+              "alt1": 1650,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.00165,
+              "alt1": 0.00165,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.001649459367879886,
+              "alt1": 0.001649459046788643,
+              "abs_err": 3.2109124300377934e-10,
+              "rel_err_rel_to_tau": 1.9460075333562385e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0016494590467886429,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.0003276558303720568,
+              "alt1": 0.00032785043112552387,
+              "abs_err": 1.9460075346706528e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0016500000000000002,
+              "alt1": 0.0016499999999999748,
+              "abs_err": 2.5370330836160804e-17,
+              "rel_err_rel_to_tau": 1.5375958082521697e-14,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.001619999999999976,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 1.3141844514975813e-16,
+              "alt1": 0.018181818181832687,
+              "alt1_ui_grid": 0.018181818181832687,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 1.3141844514975813e-16,
+              "alt1": 1.524453963737194e-14,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 659.9999999999999,
+              "alt1": 659.9999999999999,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        },
+        {
+          "row": 12,
+          "r_ohm": 1800,
+          "fields_n": 10,
+          "within": true,
+          "fields": {
+            "r_ohm": {
+              "ref": 1800,
+              "alt1": 1800,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "c_uf": {
+              "ref": 1,
+              "alt1": 1,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "vsrc_v": {
+              "ref": 5,
+              "alt1": 5,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_closed_s": {
+              "ref": 0.0018,
+              "alt1": 0.0018,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-12,
+              "within": true
+            },
+            "tau_fit_s": {
+              "per": "FIT",
+              "ref": 0.0017994102372239952,
+              "alt1": 0.0017994099242066132,
+              "abs_err": 3.130173819795856e-10,
+              "rel_err_rel_to_tau": 1.7389854554421423e-7,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0017994099242066137,
+              "note": "同粒度（dt 步级）指数插值 vs 基线线性插值，差 ≤0.04% τ；alt1_ui_grid 为 60µs 采样网格口径"
+            },
+            "rel_err": {
+              "ref": 0.0003276459866693021,
+              "alt1": 0.00032781988521460537,
+              "abs_err": 1.7389854530328042e-7,
+              "tol": 0.001,
+              "within": true,
+              "note": "两侧各自相对闭式 τ 的误差（alt1 为 60µs 网格对数插值口径），均 ≤1e-3",
+              "both_below_tol": true
+            },
+            "tau_nearest_s": {
+              "per": "FIT",
+              "ref": 0.0018000000000000002,
+              "alt1": 0.0017999999999999687,
+              "abs_err": 3.144186300207963e-17,
+              "rel_err_rel_to_tau": 1.7467701667822014e-14,
+              "tol_rel_to_tau": 0.00001,
+              "within": true,
+              "alt1_ui_grid": 0.0017999999999999687,
+              "note": "口径差已登记：基线按 dt 步级取最近点，alt1 界面按 60µs 采样网格取最近采样点（alt1_ui_grid）；同粒度值与基线一致"
+            },
+            "rel_err_nearest": {
+              "ref": 1.2046690805394493e-16,
+              "alt1": 1.734723475976807e-14,
+              "alt1_ui_grid": 1.734723475976807e-14,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）口径与基线一致；alt1 界面按 60µs 采样网格取最近点，误差可到半个采样格（表内 alt1 列即该口径值）"
+            },
+            "rel_err_nearest_steplevel": {
+              "ref": 1.2046690805394493e-16,
+              "alt1": 1.734723475976807e-14,
+              "tol": 0.001,
+              "within": true,
+              "note": "同粒度（dt 步级）最近点误差，与基线同口径"
+            },
+            "steps_per_tau": {
+              "ref": 719.9999999999999,
+              "alt1": 719.9999999999999,
+              "abs_err": 0,
+              "rel_err": 0,
+              "tol": 1e-9,
+              "within": true
+            }
+          }
+        }
+      ]
+    },
+    "rlc": {
+      "case_id": "C-08",
+      "entries": 11,
+      "within": true,
+      "fields": {
+        "case_id": {
+          "ref": "C-08",
+          "alt1": "C-08",
+          "within": true
+        },
+        "r_ohm": {
+          "ref": 400,
+          "alt1": 400,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-12,
+          "within": true
+        },
+        "l_mh": {
+          "ref": 100,
+          "alt1": 100,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-12,
+          "within": true
+        },
+        "c_uf": {
+          "ref": 1,
+          "alt1": 1,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-12,
+          "within": true
+        },
+        "vsrc_v": {
+          "ref": 5,
+          "alt1": 5,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-12,
+          "within": true
+        },
+        "zeta": {
+          "ref": 0.6324555320336759,
+          "alt1": 0.6324555320336759,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-12,
+          "within": true
+        },
+        "mp_closed": {
+          "ref": 0.07691151603328598,
+          "alt1": 0.07691151603328598,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-12,
+          "within": true
+        },
+        "tp_closed_s": {
+          "ref": 0.0012825498301618642,
+          "alt1": 0.0012825498301618642,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-12,
+          "within": true
+        },
+        "mp_numeric": {
+          "ref": 0.07695085757574453,
+          "alt1": 0.07671212708324093,
+          "abs_err": 0.0002387304925035999,
+          "rel_err": 0.0031023759841612144,
+          "tol": 0.005,
+          "within": true,
+          "note": "超调量 (vmax/Vss−1)，alt1 取 60µs 采样网格峰值"
+        },
+        "tp_numeric_s": {
+          "ref": 0.0012838279135116404,
+          "alt1": 0.0012599999999999907,
+          "abs_err": 0.000023827913511649708,
+          "rel_err": 0.018560052527969637,
+          "tol": 0.05,
+          "within": true,
+          "note": "峰值时刻，采样网格分辨率 60µs（≈4% tp），容差 5%"
+        },
+        "mp_rel_err": {
+          "ref": 0.0005115169286420288,
+          "alt1": 0.0025924459733540966,
+          "abs_err": 0.002080929044712068,
+          "tol": 0.005,
+          "within": true,
+          "note": "|mp_numeric−mp_closed|/mp_closed；alt1 峰值取自 60µs 采样网格（峰顶落在两采样点之间），故比基线大：2.6e-3 vs 5.1e-4，均在 tol_vs_oracle=5e-3 内",
+          "both_below_tol": true
+        }
+      }
+    },
+    "kcl": {
+      "case_id": "C-REF",
+      "entries": 10,
+      "within": true,
+      "fields": {
+        "case_id": {
+          "ref": "C-REF",
+          "alt1": "C-REF",
+          "within": true
+        },
+        "kcl_max_a": {
+          "ref": 6.73235339004874e-16,
+          "alt1": 5.622198128059364e-16,
+          "abs_err": 1.1101552619893762e-16,
+          "tol": 1e-9,
+          "within": true,
+          "note": "两侧均 ~1e-16，远低于 kcl_tol=1e-9"
+        },
+        "max_rel_err_v_dt": {
+          "ref": 5.053650405454318e-7,
+          "alt1": 5.053650405454318e-7,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-9,
+          "within": true,
+          "note": "= ladder.trap[0].err（同 dt、同定义）"
+        },
+        "h_ladder_s": {
+          "ref": 0.0000025,
+          "alt1": 0.0000025,
+          "within": true,
+          "note": "4 档 h = dt, dt/2, dt/4, dt/8：0.0000025, 0.00000125, 6.25e-7, 3.125e-7"
+        },
+        "err_ladder": {
+          "ref": 5.053650405454318e-7,
+          "alt1": 5.053650405454318e-7,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-9,
+          "within": true,
+          "note": "4 档：5.0537e-7, 1.2634e-7, 3.1585e-8, 7.8963e-9"
+        },
+        "ratios": {
+          "ref": 4.000002675386267,
+          "alt1": 4.000002675386267,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 0.000001,
+          "within": true,
+          "note": "3 档比值：4.0000, 4.0000, 4.0000"
+        },
+        "orders": {
+          "ref": 2.0000009649413024,
+          "alt1": 2.0000009649413024,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 0.000001,
+          "within": true,
+          "note": "3 档阶数：2.0000, 2.0000, 2.0000（均落 Q3 要求 2.0±0.2）"
+        },
+        "be_h_s": {
+          "ref": [
+            0.0000025,
+            0.00000125
+          ],
+          "alt1": [
+            0.0000025,
+            0.00000125
+          ],
+          "within": true,
+          "note": "BE 负对照组前两档 h = dt, dt/2（alt1 be 序列：0.0000025, 0.00000125, 6.25e-7, 3.125e-7）"
+        },
+        "be_err": {
+          "ref": [
+            0.001210902634618183,
+            0.0006151650572680258
+          ],
+          "alt1": [
+            0.001210902634618183,
+            0.0006059439494012633
+          ],
+          "abs_err": [
+            0,
+            0.000009221107866762518
+          ],
+          "tol": 0.05,
+          "within": true,
+          "note": "BE 负对照误差绝对值仅作量级参考（第 1 档逐位相同；第 2 档 alt1 6.0594e-4 vs 基线 6.1517e-4，差 1.5%）；判据是阶数落 (0.8,1.2) 一阶"
+        },
+        "be_order": {
+          "ref": 0.9770374040384583,
+          "alt1": 0.9988266126918792,
+          "abs_err": 0.021789208653420933,
+          "tol": 0.2,
+          "within": true,
+          "note": "BE 负对照：两侧都落 (0.8,1.2) 一阶区间；alt1 用 4 档全序列拟合斜率 0.9988，基线取前 2 档 0.9770"
+        }
+      }
+    },
+    "meta": {
+      "entries": 16,
+      "within": true,
+      "fields": {
+        "generator": {
+          "ref": "03_reference/tools/oracle.py",
+          "alt1": "03_reference/alt1/js/solver.js（独立数值核；无 oracle.py）",
+          "comparable": false,
+          "within": true,
+          "note": "生成器不同是「等价实现」的定义要求（不共享 src、无 oracle），不影响数值等价"
+        },
+        "method": {
+          "ref": "MNA + trapezoidal companion, consistent initial condition (t=0+ operating point)",
+          "alt1": "稀疏三元组 MNA + 主元 LU + 梯形法伴随模型 + t=0+ 自洽初值",
+          "comparable": false,
+          "within": true,
+          "note": "同一方法论：节点法 MNA + 梯形法伴随 + t=0+ 初值一致；alt1 换了线性解法（三元组装配+列主元 LU）与采样口径"
+        },
+        "dt_s": {
+          "ref": 0.0000025,
+          "alt1": 0.0000025,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-12,
+          "within": true
+        },
+        "oracle_h_s": {
+          "ref": 2.5000000000000004e-7,
+          "alt1": null,
+          "comparable": false,
+          "within": true,
+          "note": "基线专用（alt1 无 oracle；精度自检改以 dt/16 细网格自比对，F4 已证 max ≤2.4e-5 < 1e-4）"
+        },
+        "dt_oracle_ratio": {
+          "ref": 10,
+          "alt1": 10,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-12,
+          "within": true
+        },
+        "integrator": {
+          "ref": "trapezoidal",
+          "alt1": "trapezoidal",
+          "within": true
+        },
+        "node_method": {
+          "ref": "mna",
+          "alt1": "mna",
+          "within": true
+        },
+        "sample_stride_steps": {
+          "ref": 24,
+          "alt1": 24,
+          "within": true
+        },
+        "samples_per_run": {
+          "ref": 100,
+          "alt1": 100,
+          "within": true
+        },
+        "tau_threshold_ratio": {
+          "ref": 0.632,
+          "alt1": 0.632,
+          "abs_err": 0,
+          "rel_err": 0,
+          "tol": 1e-12,
+          "within": true
+        },
+        "thresholds": {
+          "ref": {
+            "kcl_tol": 1e-9,
+            "tol_vs_analytic": 0.0001,
+            "tol_vs_oracle": 0.005,
+            "tau_fit_tol": 0.001,
+            "order_expected": 2,
+            "fps_floor": 55,
+            "step_ms_ceiling": 0.08
+          },
+          "alt1": {
+            "kcl_tol": 1e-9,
+            "tol_vs_analytic": 0.0001,
+            "tol_vs_oracle": 0.005,
+            "tau_fit_tol": 0.001,
+            "order_expected": 2,
+            "fps_floor": 55,
+            "step_ms_ceiling": 0.08
+          },
+          "comparable": true,
+          "within": true,
+          "note": "solver.json 阈值 alt1 同一套：kcl_tol=1e-9, tol_vs_analytic=0.0001, tol_vs_oracle=0.005, tau_fit_tol=0.001, order_expected=2, fps_floor=55, step_ms_ceiling=0.08"
+        },
+        "input_sha256": {
+          "ref": {
+            "cases.csv": "e86e0414dcad0b1be23240b6fe7301d36e8231ce2d86715ad29a12300609488c",
+            "sweep.csv": "9e1c22a624e8d997bbfa1a6f0eb05025ec506bb9952e3e269e7f452bd18a25ae",
+            "stimulus.csv": "fd58c0bbdf3e99a108cc34c9fc3c82c7d8e299d31a1db9a9b9705e25416de7d1",
+            "solver.json": "05b224b4b4dcf99028b96171b173dfc77593832668cdf39630f1a583906af5b4"
+          },
+          "alt1": {
+            "cases.csv": "e86e0414dcad0b1be23240b6fe7301d36e8231ce2d86715ad29a12300609488c",
+            "sweep.csv": "9e1c22a624e8d997bbfa1a6f0eb05025ec506bb9952e3e269e7f452bd18a25ae",
+            "stimulus.csv": "fd58c0bbdf3e99a108cc34c9fc3c82c7d8e299d31a1db9a9b9705e25416de7d1",
+            "solver.json": "05b224b4b4dcf99028b96171b173dfc77593832668cdf39630f1a583906af5b4"
+          },
+          "comparable": true,
+          "within": true,
+          "note": "四份素材（清洗后的同一份 cases.csv/sweep.csv/stimulus.csv/solver.json）指纹一致"
+        },
+        "dirty_case_ids": {
+          "ref": [
+            "C-04",
+            "C-07",
+            "C-09",
+            "C-11",
+            "C-12"
+          ],
+          "alt1": null,
+          "comparable": false,
+          "within": true,
+          "note": "素材清洗记录属 02_input 生成端；alt1 读同一份清洗后 cases.csv（sha256 一致），清洗结果按 C-04/C-07/C-09/C-11/C-12 逐行核对一致"
+        },
+        "cleaned_rows": {
+          "ref": 12,
+          "alt1": 12,
+          "within": true
+        },
+        "sweep_rows": {
+          "ref": 12,
+          "alt1": 12,
+          "within": true
+        },
+        "stimulus_frames": {
+          "ref": 100,
+          "alt1": 100,
+          "within": true
+        }
+      }
+    }
+  }
+}

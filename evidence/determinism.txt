@@ -1,0 +1,12 @@
+13583 题包 · 可复算校验（2026-12-27 00:54:46）
+==============================================================================
+[PASS] C1     种子重跑一致（gen_inputs.py --verify）：RESULT: PASS
+[PASS] C2     素材指纹与文档一致
+[PASS] C3     授权原句两处逐字一致：05_license=True 01_requirement=True
+[PASS] C4     基线逐键复算（oracle.py --check）：RESULT: PASS
+[PASS] C5     rubric 与需求映射机械检查：rubric=RESULT: PASS 映射=RESULT: PASS
+[PASS] C6     三张参考稿自洽（无外链、有 viewBox 与系统字体栈）：3 张 svg 
+[PASS] C7     七目录无空、素材行数 13/13/101
+==============================================================================
+指纹清单：evidence/sha256sums.txt（177 个文件）
+RESULT: PASS

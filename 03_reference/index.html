@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>电路暂态仿真台 · RC / RL / RLC</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="panel">
+        <h1>电路暂态仿真台</h1>
+        <p class="sub">固定步长 2.5 µs · 梯形法 · 每 24 步取一个采样点</p>
+
+        <div class="presets">
+          <button id="preset-rc" data-preset="rc" type="button">RC 充电</button>
+          <button id="preset-rl" data-preset="rl" type="button">RL 启动</button>
+          <button id="preset-rlc" data-preset="rlc" type="button">RLC 欠阻尼</button>
+        </div>
+
+        <div id="sliders">
+          <div class="slider-row" id="row-r">
+            <div class="slider-head"><label for="sl-r">电阻 R</label><output id="val-r">1000 Ω</output></div>
+            <input id="sl-r" type="range" min="200" max="2400" step="10" value="1000" />
+          </div>
+          <div class="slider-row" id="row-c">
+            <div class="slider-head"><label for="sl-c">电容 C</label><output id="val-c">1.0 µF</output></div>
+            <input id="sl-c" type="range" min="0.1" max="2.2" step="0.1" value="1" />
+          </div>
+          <div class="slider-row" id="row-l">
+            <div class="slider-head"><label for="sl-l">电感 L</label><output id="val-l">0 mH</output></div>
+            <input id="sl-l" type="range" min="0" max="200" step="1" value="0" />
+          </div>
+          <div class="slider-row" id="row-v">
+            <div class="slider-head"><label for="sl-v">源电压 V</label><output id="val-v">5.0 V</output></div>
+            <input id="sl-v" type="range" min="1" max="12" step="0.1" value="5" />
+          </div>
+        </div>
+
+        <div class="selects">
+          <label>激励<select id="sel-src">
+            <option value="step">阶跃</option>
+            <option value="pulse">脉冲（3 ms）</option>
+            <option value="pl">分段线性（stimulus.csv）</option>
+          </select></label>
+          <label>积分方法<select id="sel-method">
+            <option value="trapezoidal">梯形法</option>
+            <option value="be">后向欧拉</option>
+          </select></label>
+          <label>时间缩放<select id="sel-scale">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+          </select></label>
+        </div>
+
+        <div class="controls">
+          <button id="btn-play" type="button">播放</button>
+          <button id="btn-pause" type="button">暂停</button>
+          <button id="btn-step" type="button">单步</button>
+          <button id="btn-reset" type="button">重置</button>
+        </div>
+
+        <div class="exports">
+          <button id="btn-export-table" type="button">导出误差表 CSV</button>
+          <button id="btn-export-samples" type="button">导出采样序列</button>
+          <button id="btn-export-stimulus" type="button">导出激励序列</button>
+          <button id="btn-roundtrip" type="button">读回校验</button>
+        </div>
+
+        <div id="schematic" class="schematic"></div>
+      </aside>
+
+      <main id="stage">
+        <div id="hint" class="hint" role="status" aria-live="polite"></div>
+
+        <div id="wave-wrap" class="canvas-wrap">
+          <canvas id="wave" width="960" height="540"></canvas>
+          <div id="tau-marker" class="marker" hidden>
+            <span class="marker-dot"></span>
+            <span id="tau-marker-text">τ —</span>
+          </div>
+        </div>
+
+        <div id="kcl-wrap" class="canvas-wrap">
+          <canvas id="kcl" width="960" height="170"></canvas>
+          <div id="kcl-ref-label" class="kcl-ref">1×10⁻⁹ A</div>
+        </div>
+
+        <div id="readouts" class="readouts">
+          <div class="ro"><span class="ro-k">时间常数 τ</span><span class="ro-v" id="read-tau">—</span></div>
+          <div class="ro"><span class="ro-k">稳态值 V<sub>ss</sub></span><span class="ro-v" id="read-vss">—</span></div>
+          <div class="ro"><span class="ro-k">超调量 M<sub>p</sub></span><span class="ro-v" id="read-mp">—</span></div>
+          <div class="ro"><span class="ro-k">峰值时刻 t<sub>p</sub></span><span class="ro-v" id="read-tp">—</span></div>
+          <div class="ro"><span class="ro-k">初始电流 i(0)</span><span class="ro-v" id="read-i0">—</span></div>
+          <div class="ro"><span class="ro-k">63.2% 阈值</span><span class="ro-v" id="read-thr">—</span></div>
+          <div class="ro"><span class="ro-k">KCL 最大残差</span><span class="ro-v" id="read-kcl">—</span></div>
+          <div class="ro"><span class="ro-k">已推进步数</span><span class="ro-v" id="read-steps">0</span></div>
+          <div class="ro"><span class="ro-k">实测帧率</span><span class="ro-v" id="read-fps">—</span></div>
+        </div>
+      </main>
+    </div>
+
+    <section id="compare" class="card">
+      <h2>闭式对照面板</h2>
+      <table class="tbl" id="compare-table">
+        <thead>
+          <tr><th>量</th><th>闭式值</th><th>数值解</th><th>相对误差</th></tr>
+        </thead>
+        <tbody id="compare-body"></tbody>
+      </table>
+      <div id="formula" class="formula"></div>
+    </section>
+
+    <section id="errtable" class="card">
+      <h2>内置误差表（12 行时间常数抽检）</h2>
+      <div id="errtable-note" class="tbl-note"></div>
+      <table class="tbl" id="errtable-table">
+        <thead>
+          <tr>
+            <th>电阻(Ω)</th>
+            <th>电容(µF)</th>
+            <th>电感(mH)</th>
+            <th>闭式时间常数(ms)</th>
+            <th>拟合时间常数(ms)</th>
+            <th>相对误差</th>
+          </tr>
+        </thead>
+        <tbody id="errtable-body"></tbody>
+        <tfoot>
+          <tr><td colspan="6" id="errtable-fail">失败计数：—</td></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

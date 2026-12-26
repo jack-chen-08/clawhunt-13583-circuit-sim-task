@@ -1,0 +1,13 @@
+case_id,topology,R_ohm,L_mh,C_uf,Vsrc_V,src_type,node_count,note
+C-REF,rc_charge,1000,0,1.0,5.0,step,3,参考工况，τ=1.000 毫秒，63.2% 阈值 3.160 伏
+C-02,rc_charge,2000,0,0.5,5.0,step,3,与 C-REF 同 τ 的对照工况（电阻翻倍、电容减半）
+C-03,rc_charge,400,0,2.2,12.0,step,3,高源压长时数工况
+C-04,rc_charge,1500,0,470 nF,5.0,step,3,电容写成纳法后缀，需按口径换算为微法
+C-05,rc_charge,620,0,0.47,5.0,step,3,教学工况，小时间常数一侧的误差抽检
+C-06,rl_start,800,100,1.0,5.0,step,3,一阶 RL 启动工况
+C-07,rc_charge,1.5 kΩ,0,1.0,5.0,step,3,电阻写成千欧后缀，需按口径换算为欧
+C-08,rlc_step,400,100,1.0,5.0,step,4,二阶欠阻尼参考工况，阻尼比 0.632、超调量 7.7%、峰值时刻 1.28 毫秒
+C-09,rc_charge,2400,0,1.0,,step,3,源压留空，取 solver.json 默认值
+C-10,rlc_step,200,50,0.5,10.0,pulse,4,二阶欠阻尼强超调工况，脉冲激励脉宽 3.0 毫秒
+C-11,rc_charge,800,,2.2,3.3,pl,3,电感留空按 0 处理；激励取 stimulus.csv 分段线性序列
+C-12,rc_charge,1000,0,2e-1,5.0,step,3,电容写成科学计数法，按浮点解析

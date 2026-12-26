@@ -1,0 +1,270 @@
+变异体 M4 · 电导 stamp 符号写成 +G，KCL 符号反
+落点：03_reference/src/model/mna.ts
+替换：stampG(baseA, e.a, e.b, 1 / e.value);
+  → stampG(baseA, e.a, e.b, -1 / e.value);
+
+期望（标书 8.3）：Q2、F4 变红（节点电压相对偏差 4.7×10⁻¹）
+实测：6 passed / 12 failed，失败用例 F1,F10,F4,F5,F6,F7,F9,Q1,Q2,Q3,V3,V4，命中期望 Q2,F4，耗时 240.6 秒，退出码 1
+
+---- 构建输出（尾 20 行） ----
+vite v5.4.11 building for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 5.81 kB │ gzip:  1.90 kB
+dist/assets/main-BNWaWMjC.css   5.82 kB │ gzip:  1.79 kB
+dist/assets/main-D2g_B5Y7.js   45.81 kB │ gzip: 16.92 kB
+✓ built in 482ms
+
+---- 用例输出 ----
+
+Running 18 tests using 1 worker
+
+[1A[2K[1/18] [main] › functional.spec.ts:8:3 › 功能 F › F1 四个滑块即时重算：单次重算 ≤100 ms，改 R 只动 τ、不串改其他参数
+[1A[2K  1) [main] › functional.spec.ts:8:3 › 功能 F › F1 四个滑块即时重算：单次重算 ≤100 ms，改 R 只动 τ、不串改其他参数 ────────────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+    Expected substring: [32m"1.000 ms"[39m
+    Received string:    [31m"—"[39m
+
+       8 |   test('F1 四个滑块即时重算：单次重算 ≤100 ms，改 R 只动 τ、不串改其他参数', async ({ page }) => {
+       9 |     const errs = await open(page);
+    > 10 |     expect(await page.textContent('#read-tau')).toContain('1.000 ms');
+         |                                                 ^
+      11 |
+      12 |     // 直接在页面里派发 input 事件，量同步重算耗时（含拟合 + 12 行误差表缓存命中）
+      13 |     const ms = await page.evaluate(() => {
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/functional.spec.ts:10:49
+
+
+[1A[2K[2/18] [main] › functional.spec.ts:52:3 › 功能 F › F2 时间缩放只改每帧步数、绝不改 dt：四档缩放逐点一致，帧数成反比
+[1A[2K[3/18] [main] › functional.spec.ts:93:3 › 功能 F › F3 播放/暂停/重置/单步：单步推进 24 步，暂停后步数冻结，重置回 0 且参数不变
+[1A[2K[4/18] [main] › functional.spec.ts:127:3 › 功能 F › F4 τ 拟合与节点电压：12 个工况对闭式解误差 ≤1e-4，τ 拟合相对误差 ≤1e-3，读数与内部值一致
+[1A[2K  2) [main] › functional.spec.ts:127:3 › 功能 F › F4 τ 拟合与节点电压：12 个工况对闭式解误差 ≤1e-4，τ 拟合相对误差 ≤1e-3，读数与内部值一致 
+
+    Error: C-REF 越界：maxRel=402.42025946815227
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0.0001[39m
+    Received:    [31m402.42025946815227[39m
+
+      144 |     expect(p.prec.length).toBe(12);
+      145 |     for (const row of p.prec) {
+    > 146 |       expect(row.maxRel, `${row.case_id} 越界：maxRel=${row.maxRel}`).toBeLessThanOrEqual(p.tol);
+          |                                                                    ^
+      147 |       expect(row.maxRes, `${row.case_id} KCL 残差越界：${row.maxRes}`).toBeLessThanOrEqual(p.kclTol);
+      148 |       expect(row.n, `${row.case_id} 采样点数不是 100`).toBe(100);
+      149 |     }
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/functional.spec.ts:146:68
+
+
+[1A[2K[5/18] [main] › functional.spec.ts:170:3 › 功能 F › F5 积分方法开关：梯形法观测阶 2.0±0.2、后向欧拉 1.0±0.2，切换后波形随之改变
+[1A[2K  3) [main] › functional.spec.ts:170:3 › 功能 F › F5 积分方法开关：梯形法观测阶 2.0±0.2、后向欧拉 1.0±0.2，切换后波形随之改变 ────
+
+    Error: 梯形法观测阶 -0.001982917989135676 不在 2.0±0.2
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThan[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: > [32m1.8[39m
+    Received:   [31m-0.001982917989135676[39m
+
+      177 |     expect(trapOrders.length).toBe(3);
+      178 |     for (const o of trapOrders) {
+    > 179 |       expect(o, `梯形法观测阶 ${o} 不在 2.0±0.2`).toBeGreaterThan(1.8);
+          |                                           ^
+      180 |       expect(o - 2).toBeLessThan(0.2);
+      181 |     }
+      182 |     const beOrders = lad.be.map((x) => x.order).filter((o) => Number.isFinite(o));
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/functional.spec.ts:179:43
+
+
+[1A[2K[6/18] [main] › functional.spec.ts:210:3 › 功能 F › F6 激励源与固定种子：三种激励可切换、同种子逐点相同、换种子不同、激励可导出读回
+[1A[2K  4) [main] › functional.spec.ts:210:3 › 功能 F › F6 激励源与固定种子：三种激励可切换、同种子逐点相同、换种子不同、激励可导出读回 ──────────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThan[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: > [32m4.5[39m
+    Received:   [31m-2007.1136911016445[39m
+
+      244 |     }));
+      245 |
+    > 246 |     expect(lastStep).toBeGreaterThan(4.5);
+          |                      ^
+      247 |     expect(lastPulse, 'pulse（3 ms）在 6 ms 处应已跌回 0 附近').toBeLessThan(1.0);
+      248 |     expect(lastPl.srcType).toBe('pl');
+      249 |     expect(lastPl.n).toBe(100);
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/functional.spec.ts:246:22
+
+
+[1A[2K[7/18] [main] › functional.spec.ts:255:3 › 功能 F › F7 地址栏五参数：可分享回填、改参数即写回地址栏、新开页画面一致、非法值回默认并提示
+[1A[2K  5) [main] › functional.spec.ts:255:3 › 功能 F › F7 地址栏五参数：可分享回填、改参数即写回地址栏、新开页画面一致、非法值回默认并提示 ────────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"0.750 ms"[39m
+    Received: [31m"—"[39m
+
+      258 |     const st = await page.evaluate(() => window.__sim.state);
+      259 |     expect(st).toMatchObject({ r_ohm: 1500, c_uf: 0.5, l_mh: 0, vsrc_v: 4, scale: 2 });
+    > 260 |     expect(((await page.textContent('#read-tau')) ?? '').trim()).toBe('0.750 ms');
+          |                                                                  ^
+      261 |     expect(((await page.textContent('#read-vss')) ?? '').trim()).toBe('4.000 V');
+      262 |
+      263 |     // 改参数后地址栏同步更新
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/functional.spec.ts:260:66
+
+
+[1A[2K[8/18] [main] › functional.spec.ts:297:3 › 功能 F › F8 导出 CSV：误差表 6 列 12 行、LF 换行、无 BOM，行数与页面一致，导出后可读回校验
+[1A[2K[9/18] [main] › functional.spec.ts:350:3 › 功能 F › F9 闭式对照面板：RC 三行闭式/数值/相对误差，L>0 时改判二阶（ζ、Mp 公式 + 无闭式 τ）
+[1A[2K  6) [main] › functional.spec.ts:350:3 › 功能 F › F9 闭式对照面板：RC 三行闭式/数值/相对误差，L>0 时改判二阶（ζ、Mp 公式 + 无闭式 τ） 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/%$/[39m
+    Received string:  [31m"—"[39m
+
+      365 |       expect(r.closed).not.toMatch(/NaN|undefined/);
+      366 |       expect(r.num).not.toMatch(/NaN|undefined|e\+\d{2,}/);
+    > 367 |       expect(r.rel).toMatch(/%$/);
+          |                     ^
+      368 |     }
+      369 |     expect(rc.html).toContain('τ = R·C');
+      370 |     expect(rc.html).toContain('exp(−t/τ)');
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/functional.spec.ts:367:21
+
+
+[1A[2K[10/18] [main] › functional.spec.ts:398:3 › 功能 F › F10 非法输入与空态：R=0 等组合整单拒绝、只提示不崩，画布不白屏
+[1A[2K  7) [main] › functional.spec.ts:398:3 › 功能 F › F10 非法输入与空态：R=0 等组合整单拒绝、只提示不崩，画布不白屏 ────────────────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"0.900 ms"[39m
+    Received: [31m"—"[39m
+
+      442 |     const ok = await page.evaluate(() => window.__sim.setState({ r_ohm: 900, c_uf: 1, l_mh: 0, vsrc_v: 5 }));
+      443 |     expect(ok).toBe(true);
+    > 444 |     expect(((await page.textContent('#read-tau')) ?? '').trim()).toBe('0.900 ms');
+          |                                                                  ^
+      445 |     const alive = await page.evaluate(() => ({
+      446 |       panel: document.getElementById('panel')!.getBoundingClientRect().height,
+      447 |       rows: document.querySelectorAll('#errtable-body tr').length,
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/functional.spec.ts:444:66
+
+
+[1A[2K[11/18] [main] › quantitative.spec.ts:38:3 › 定量 Q › Q1 12 行时间常数误差表：行序同 sweep.csv，每行相对误差 ≤1e-3，失败计数为 0
+[1A[2K  8) [main] › quantitative.spec.ts:38:3 › 定量 Q › Q1 12 行时间常数误差表：行序同 sweep.csv，每行相对误差 ≤1e-3，失败计数为 0 ─
+
+    Error: 第 1 行相对误差 NaN 超阈
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0.001[39m
+    Received:    [31mNaN[39m
+
+      68 |       expect(relErr(t.tauClosed, b.tau_closed_s, 1)).toBeLessThan(1e-12);
+      69 |       // 拟合相对误差在阈值内，且与基线同向（基线自己也算得过来）
+    > 70 |       expect(t.relErr, `第 ${i + 1} 行相对误差 ${t.relErr} 超阈`).toBeLessThanOrEqual(TH.tau_fit_tol);
+         |                                                           ^
+      71 |       expect(b.rel_err).toBeLessThanOrEqual(TH.tau_fit_tol);
+      72 |       expect(t.relErr).toBeLessThanOrEqual(TH.tau_fit_tol);
+      73 |       expect(Math.abs(t.tauFit - b.tau_closed_s) / b.tau_closed_s).toBeLessThanOrEqual(TH.tau_fit_tol);
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/quantitative.spec.ts:70:59
+
+
+[1A[2K[12/18] [main] › quantitative.spec.ts:87:3 › 定量 Q › Q2 12 个工况对 oracle 复算：节点电压与支路电流相对误差 ≤0.5%
+[1A[2K  9) [main] › quantitative.spec.ts:87:3 › 定量 Q › Q2 12 个工况对 oracle 复算：节点电压与支路电流相对误差 ≤0.5% ──────────
+
+    Error: C-REF 第 24 步节点 2 电压相对误差 2.0163102610618853
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0.005[39m
+    Received:    [31m2.0163102610618853[39m
+
+      124 |             worstCase = `${c.case_id}@step${pr.step}`;
+      125 |           }
+    > 126 |           expect(e, `${c.case_id} 第 ${pr.step} 步节点 ${n + 1} 电压相对误差 ${e}`).toBeLessThanOrEqual(TH.tol_vs_oracle);
+          |                                                                           ^
+      127 |         }
+      128 |         // 支路电流（符号取向不同，比绝对值）
+      129 |         const pairs: [number, number][] = [];
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/quantitative.spec.ts:126:75
+
+
+[1A[2K[13/18] [main] › quantitative.spec.ts:153:3 › 定量 Q › Q3 KCL 残差 ≤1e-9 安、梯形法观测阶 2.0±0.2、步长加倍误差降到 1/4
+[1A[2K  10) [main] › quantitative.spec.ts:153:3 › 定量 Q › Q3 KCL 残差 ≤1e-9 安、梯形法观测阶 2.0±0.2、步长加倍误差降到 1/4 ───
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1e-9[39m
+    Received:    [31m4.024227382203476[39m
+
+      167 |
+      168 |     // 默认工况 + 全部 12 个工况的逐节点残差
+    > 169 |     expect(p.maxRes).toBeLessThanOrEqual(TH.kcl_tol);
+          |                      ^
+      170 |     for (const row of p.prec) {
+      171 |       expect(row.maxRes, `${row.case_id} 残差 ${row.maxRes} 超阈`).toBeLessThanOrEqual(TH.kcl_tol);
+      172 |     }
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/quantitative.spec.ts:169:22
+
+
+[1A[2K[14/18] [main] › quantitative.spec.ts:203:3 › 定量 Q › Q4 性能预算：FPS 中位数 ≥55、单步 ≤0.08 毫秒、整段 2000 步 ≤0.2 秒
+[1A[2K[main] › quantitative.spec.ts:203:3 › 定量 Q › Q4 性能预算：FPS 中位数 ≥55、单步 ≤0.08 毫秒、整段 2000 步 ≤0.2 秒
+Q4 帧率中位数（各轮）＝ 59.9
+
+[1A[2K[15/18] [main] › visual.spec.ts:12:3 › V1 参数面板与画布布局（1280×800） › V1 面板 320 px、画布 960×540、四条滑块纵向等距 12 px、无横向滚动条
+[1A[2K[16/18] [main] › visual.spec.ts:55:3 › V3 波形与 τ 标记 › V3 已走段 2 px 实线、未走段虚线、63.2% 阈值横线、交点 6 px 圆点并贴 τ 读数
+[1A[2K  11) [main] › visual.spec.ts:55:3 › V3 波形与 τ 标记 › V3 已走段 2 px 实线、未走段虚线、63.2% 阈值横线、交点 6 px 圆点并贴 τ 读数 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThan[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: > [32m0.00099[39m
+    Received:   [31mNaN[39m
+
+      89 |     expect(geo.threshold).toBeLessThan(0.6322 * 5);
+      90 |     // τ：插值拟合值（1.000 ms），不是最近步点（1.020 ms）
+    > 91 |     expect(geo.tau).toBeGreaterThan(0.00099);
+         |                     ^
+      92 |     expect(geo.tau).toBeLessThan(0.00101);
+      93 |
+      94 |     const p = await renderProbe(page);
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/visual.spec.ts:91:21
+
+
+[1A[2K[17/18] [main] › visual.spec.ts:120:3 › V4 KCL 残差曲线 › V4 对数纵轴 10⁻¹⁸…10⁻⁸、10⁻⁹ A 参考线同屏、点数等于采样点数 100
+[1A[2K  12) [main] › visual.spec.ts:120:3 › V4 KCL 残差曲线 › V4 对数纵轴 10⁻¹⁸…10⁻⁸、10⁻⁹ A 参考线同屏、点数等于采样点数 100 ───
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThan[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: < [32m1e-9[39m
+    Received:   [31m4.024227382203476[39m
+
+      131 |     // 参考线 = 1×10⁻⁹ A，且点位必须在参考线以下
+      132 |     expect(kg.refValue).toBeCloseTo(1e-9, 18);
+    > 133 |     expect(kg.maxResidual).toBeLessThan(1e-9);
+          |                            ^
+      134 |     expect(kg.maxResidual).toBeGreaterThanOrEqual(0);
+      135 |     // 参考线高度与对数刻度自洽：log10(1e-9) 在 [−18,−8] 内距底 10%
+      136 |     const box = kg.box;
+        at /tmp/m13583_M4_hkq_l541/03_reference/tests/visual.spec.ts:133:28
+
+
+[1A[2K[18/18] [main] › visual.spec.ts:156:3 › V5 768 宽度排布 › V5 面板堆到画布上方、滑块两列排布、无横向滚动条
+[1A[2K  12 failed
+    [main] › functional.spec.ts:8:3 › 功能 F › F1 四个滑块即时重算：单次重算 ≤100 ms，改 R 只动 τ、不串改其他参数 ─────────────
+    [main] › functional.spec.ts:127:3 › 功能 F › F4 τ 拟合与节点电压：12 个工况对闭式解误差 ≤1e-4，τ 拟合相对误差 ≤1e-3，读数与内部值一致 
+    [main] › functional.spec.ts:170:3 › 功能 F › F5 积分方法开关：梯形法观测阶 2.0±0.2、后向欧拉 1.0±0.2，切换后波形随之改变 ─────
+    [main] › functional.spec.ts:210:3 › 功能 F › F6 激励源与固定种子：三种激励可切换、同种子逐点相同、换种子不同、激励可导出读回 ───────────
+    [main] › functional.spec.ts:255:3 › 功能 F › F7 地址栏五参数：可分享回填、改参数即写回地址栏、新开页画面一致、非法值回默认并提示 ─────────
+    [main] › functional.spec.ts:350:3 › 功能 F › F9 闭式对照面板：RC 三行闭式/数值/相对误差，L>0 时改判二阶（ζ、Mp 公式 + 无闭式 τ） 
+    [main] › functional.spec.ts:398:3 › 功能 F › F10 非法输入与空态：R=0 等组合整单拒绝、只提示不崩，画布不白屏 ─────────────────
+    [main] › quantitative.spec.ts:38:3 › 定量 Q › Q1 12 行时间常数误差表：行序同 sweep.csv，每行相对误差 ≤1e-3，失败计数为 0 ──
+    [main] › quantitative.spec.ts:87:3 › 定量 Q › Q2 12 个工况对 oracle 复算：节点电压与支路电流相对误差 ≤0.5% ───────────
+    [main] › quantitative.spec.ts:153:3 › 定量 Q › Q3 KCL 残差 ≤1e-9 安、梯形法观测阶 2.0±0.2、步长加倍误差降到 1/4 ─────
+    [main] › visual.spec.ts:55:3 › V3 波形与 τ 标记 › V3 已走段 2 px 实线、未走段虚线、63.2% 阈值横线、交点 6 px 圆点并贴 τ 读数 ─
+    [main] › visual.spec.ts:120:3 › V4 KCL 残差曲线 › V4 对数纵轴 10⁻¹⁸…10⁻⁸、10⁻⁹ A 参考线同屏、点数等于采样点数 100 ─────
+  6 passed (3.5m)

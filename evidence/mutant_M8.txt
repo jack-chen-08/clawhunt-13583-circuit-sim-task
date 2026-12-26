@@ -1,0 +1,105 @@
+变异体 M8 · 残差求和漏掉最后一条支路
+落点：03_reference/src/model/mna.ts
+替换：    let s = 0;⏎    for (let ei = 0; ei < nl.elements.length; ei++) {⏎      const e = nl.elements[ei];⏎      if (e.a === k) s += cur[ei];
+  →     let s = 0;⏎    for (let ei = 0; ei < nl.elements.length - 1; ei++) {⏎      const e = nl.elements[ei];⏎      if (e.a === k) s += cur[ei];
+
+期望（标书 8.3）：Q3 变红（残差 5.0×10⁻³ 安 > 1×10⁻⁹）
+实测：15 passed / 3 failed，失败用例 F4,Q3,V4，命中期望 Q3，耗时 102.3 秒，退出码 1
+
+---- 构建输出（尾 20 行） ----
+vite v5.4.11 building for production...
+transforming...
+✓ 26 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 5.81 kB │ gzip:  1.89 kB
+dist/assets/main-BNWaWMjC.css   5.82 kB │ gzip:  1.79 kB
+dist/assets/main-QVW306Ky.js   46.09 kB │ gzip: 17.00 kB
+✓ built in 426ms
+
+---- 用例输出 ----
+
+Running 18 tests using 1 worker
+
+[1A[2K[1/18] [main] › functional.spec.ts:8:3 › 功能 F › F1 四个滑块即时重算：单次重算 ≤100 ms，改 R 只动 τ、不串改其他参数
+[1A[2K[2/18] [main] › functional.spec.ts:52:3 › 功能 F › F2 时间缩放只改每帧步数、绝不改 dt：四档缩放逐点一致，帧数成反比
+[1A[2K[3/18] [main] › functional.spec.ts:93:3 › 功能 F › F3 播放/暂停/重置/单步：单步推进 24 步，暂停后步数冻结，重置回 0 且参数不变
+[1A[2K[4/18] [main] › functional.spec.ts:127:3 › 功能 F › F4 τ 拟合与节点电压：12 个工况对闭式解误差 ≤1e-4，τ 拟合相对误差 ≤1e-3，读数与内部值一致
+[1A[2K  1) [main] › functional.spec.ts:127:3 › 功能 F › F4 τ 拟合与节点电压：12 个工况对闭式解误差 ≤1e-4，τ 拟合相对误差 ≤1e-3，读数与内部值一致 
+
+    Error: C-REF KCL 残差越界：0.004987515605493134
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1e-9[39m
+    Received:    [31m0.004987515605493134[39m
+
+      145 |     for (const row of p.prec) {
+      146 |       expect(row.maxRel, `${row.case_id} 越界：maxRel=${row.maxRel}`).toBeLessThanOrEqual(p.tol);
+    > 147 |       expect(row.maxRes, `${row.case_id} KCL 残差越界：${row.maxRes}`).toBeLessThanOrEqual(p.kclTol);
+          |                                                                   ^
+      148 |       expect(row.n, `${row.case_id} 采样点数不是 100`).toBe(100);
+      149 |     }
+      150 |     // 最坏工况也留有余量（不是贴线通过）
+        at /tmp/m13583_M8_3itulaqs/03_reference/tests/functional.spec.ts:147:67
+
+
+[1A[2K[5/18] [main] › functional.spec.ts:170:3 › 功能 F › F5 积分方法开关：梯形法观测阶 2.0±0.2、后向欧拉 1.0±0.2，切换后波形随之改变
+[1A[2K[6/18] [main] › functional.spec.ts:210:3 › 功能 F › F6 激励源与固定种子：三种激励可切换、同种子逐点相同、换种子不同、激励可导出读回
+[1A[2K[7/18] [main] › functional.spec.ts:255:3 › 功能 F › F7 地址栏五参数：可分享回填、改参数即写回地址栏、新开页画面一致、非法值回默认并提示
+[1A[2K[8/18] [main] › functional.spec.ts:297:3 › 功能 F › F8 导出 CSV：误差表 6 列 12 行、LF 换行、无 BOM，行数与页面一致，导出后可读回校验
+[1A[2K[9/18] [main] › functional.spec.ts:350:3 › 功能 F › F9 闭式对照面板：RC 三行闭式/数值/相对误差，L>0 时改判二阶（ζ、Mp 公式 + 无闭式 τ）
+[1A[2K[10/18] [main] › functional.spec.ts:398:3 › 功能 F › F10 非法输入与空态：R=0 等组合整单拒绝、只提示不崩，画布不白屏
+[1A[2K[11/18] [main] › quantitative.spec.ts:38:3 › 定量 Q › Q1 12 行时间常数误差表：行序同 sweep.csv，每行相对误差 ≤1e-3，失败计数为 0
+[1A[2K[12/18] [main] › quantitative.spec.ts:87:3 › 定量 Q › Q2 12 个工况对 oracle 复算：节点电压与支路电流相对误差 ≤0.5%
+[1A[2K[main] › quantitative.spec.ts:87:3 › 定量 Q › Q2 12 个工况对 oracle 复算：节点电压与支路电流相对误差 ≤0.5%
+Q2 最坏节点电压相对误差 1.584e-4（C-06@step240），最坏支路电流 3.867e-5
+
+[1A[2K[13/18] [main] › quantitative.spec.ts:153:3 › 定量 Q › Q3 KCL 残差 ≤1e-9 安、梯形法观测阶 2.0±0.2、步长加倍误差降到 1/4
+[1A[2K  2) [main] › quantitative.spec.ts:153:3 › 定量 Q › Q3 KCL 残差 ≤1e-9 安、梯形法观测阶 2.0±0.2、步长加倍误差降到 1/4 ────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1e-9[39m
+    Received:    [31m0.004987515605493134[39m
+
+      167 |
+      168 |     // 默认工况 + 全部 12 个工况的逐节点残差
+    > 169 |     expect(p.maxRes).toBeLessThanOrEqual(TH.kcl_tol);
+          |                      ^
+      170 |     for (const row of p.prec) {
+      171 |       expect(row.maxRes, `${row.case_id} 残差 ${row.maxRes} 超阈`).toBeLessThanOrEqual(TH.kcl_tol);
+      172 |     }
+        at /tmp/m13583_M8_3itulaqs/03_reference/tests/quantitative.spec.ts:169:22
+
+
+[1A[2K[14/18] [main] › quantitative.spec.ts:203:3 › 定量 Q › Q4 性能预算：FPS 中位数 ≥55、单步 ≤0.08 毫秒、整段 2000 步 ≤0.2 秒
+[1A[2K[main] › quantitative.spec.ts:203:3 › 定量 Q › Q4 性能预算：FPS 中位数 ≥55、单步 ≤0.08 毫秒、整段 2000 步 ≤0.2 秒
+Q4 帧率中位数（各轮）＝ 59.9
+
+[1A[2K[15/18] [main] › visual.spec.ts:12:3 › V1 参数面板与画布布局（1280×800） › V1 面板 320 px、画布 960×540、四条滑块纵向等距 12 px、无横向滚动条
+[1A[2K[16/18] [main] › visual.spec.ts:55:3 › V3 波形与 τ 标记 › V3 已走段 2 px 实线、未走段虚线、63.2% 阈值横线、交点 6 px 圆点并贴 τ 读数
+[1A[2K[17/18] [main] › visual.spec.ts:120:3 › V4 KCL 残差曲线 › V4 对数纵轴 10⁻¹⁸…10⁻⁸、10⁻⁹ A 参考线同屏、点数等于采样点数 100
+[1A[2K  3) [main] › visual.spec.ts:120:3 › V4 KCL 残差曲线 › V4 对数纵轴 10⁻¹⁸…10⁻⁸、10⁻⁹ A 参考线同屏、点数等于采样点数 100 ────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThan[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: < [32m1e-9[39m
+    Received:   [31m0.0047088225207703996[39m
+
+      131 |     // 参考线 = 1×10⁻⁹ A，且点位必须在参考线以下
+      132 |     expect(kg.refValue).toBeCloseTo(1e-9, 18);
+    > 133 |     expect(kg.maxResidual).toBeLessThan(1e-9);
+          |                            ^
+      134 |     expect(kg.maxResidual).toBeGreaterThanOrEqual(0);
+      135 |     // 参考线高度与对数刻度自洽：log10(1e-9) 在 [−18,−8] 内距底 10%
+      136 |     const box = kg.box;
+        at /tmp/m13583_M8_3itulaqs/03_reference/tests/visual.spec.ts:133:28
+
+
+[1A[2K[18/18] [main] › visual.spec.ts:156:3 › V5 768 宽度排布 › V5 面板堆到画布上方、滑块两列排布、无横向滚动条
+[1A[2K  3 failed
+    [main] › functional.spec.ts:127:3 › 功能 F › F4 τ 拟合与节点电压：12 个工况对闭式解误差 ≤1e-4，τ 拟合相对误差 ≤1e-3，读数与内部值一致 
+    [main] › quantitative.spec.ts:153:3 › 定量 Q › Q3 KCL 残差 ≤1e-9 安、梯形法观测阶 2.0±0.2、步长加倍误差降到 1/4 ─────
+    [main] › visual.spec.ts:120:3 › V4 KCL 残差曲线 › V4 对数纵轴 10⁻¹⁸…10⁻⁸、10⁻⁹ A 参考线同屏、点数等于采样点数 100 ─────
+  15 passed (1.3m)

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif">
+  <title>13583 参考视觉稿 02 · 波形与误差表</title>
+  <desc>口径稿：误差表的列序与列宽、表头三行说明（步长／积分方法／τ 阈值）、超阈行标红方式与表末失败计数位；波形区双纵轴（电压线性、KCL 残差对数）的刻度与 1×10⁻⁹ 参考线。</desc>
+  <rect width="1280" height="720" fill="#fbfaf6"/>
+
+  <text x="16" y="28" font-size="15" font-weight="600" fill="#1d1b18">波形区 · 双纵轴（左：电压线性 0–6 V；右：KCL 残差对数 10⁻¹⁸–10⁻⁸ A）</text>
+  <text x="16" y="48" font-size="11" fill="#6b665c">口径：左轴 7 个刻度（0…6 V，步长 1）；右轴 11 个刻度（10⁻¹⁸…10⁻⁸，步长 10¹）；1×10⁻⁹ A 参考线为红棕虚线，线宽 1 px，贯穿绘图区。</text>
+
+  <rect x="80" y="64" width="1120" height="300" fill="#fffefb" stroke="#e6e2d8"/>
+  <!-- 左轴刻度 0..6 V（每格 1 V = 50 px），绘图区 y 64..364 -->
+  <g stroke="#eae6dc" stroke-width="1">
+    <line x1="80" y1="314" x2="1200" y2="314"/><line x1="80" y1="264" x2="1200" y2="264"/>
+    <line x1="80" y1="214" x2="1200" y2="214"/><line x1="80" y1="164" x2="1200" y2="164"/>
+    <line x1="80" y1="114" x2="1200" y2="114"/><line x1="80" y1="64" x2="1200" y2="64"/>
+  </g>
+  <g font-size="10" fill="#6b665c">
+    <text x="56" y="368">0 V</text><text x="56" y="318">1 V</text><text x="56" y="268">2 V</text>
+    <text x="56" y="218">3 V</text><text x="56" y="168">4 V</text><text x="56" y="118">5 V</text><text x="56" y="68">6 V</text>
+  </g>
+  <!-- 右轴 KCL 对数刻度 10^-18 .. 10^-8（11 档，y 364..64，每档 30 px） -->
+  <g font-size="10" fill="#b4532a">
+    <text x="1210" y="368">1e-18</text><text x="1210" y="338">1e-17</text><text x="1210" y="308">1e-16</text>
+    <text x="1210" y="278">1e-15</text><text x="1210" y="248">1e-14</text><text x="1210" y="218">1e-13</text>
+    <text x="1210" y="188">1e-12</text><text x="1210" y="158">1e-11</text><text x="1210" y="128">1e-10</text>
+    <text x="1210" y="98">1e-9</text><text x="1210" y="68">1e-8</text>
+  </g>
+  <text x="1210" y="386" font-size="10" fill="#6b665c">A（单位：安培）</text>
+  <!-- 1e-9 参考线 -->
+  <line x1="80" y1="98" x2="1200" y2="98" stroke="#b4532a" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="90" y="94" font-size="10" fill="#b4532a">1×10⁻⁹ A 参考线</text>
+  <!-- 电压波形：已走段 2 px 实线 / 未走段虚线 -->
+  <path d="M80 364 L160 289 L240 239 L320 214" fill="none" stroke="#2f6f4f" stroke-width="2"/>
+  <path d="M320 214 L400 202 L480 202 L560 202" fill="none" stroke="#2f6f4f" stroke-width="2" stroke-dasharray="7 5"/>
+  <!-- 63.2% 阈值与交点 -->
+  <line x1="80" y1="206" x2="1200" y2="206" stroke="#b4532a" stroke-width="1" stroke-dasharray="6 4"/>
+  <circle cx="320" cy="214" r="3" fill="#b4532a" stroke="#ffffff" stroke-width="1"/>
+  <text x="330" y="232" font-size="11" fill="#b4532a">τ = 1.000 ms</text>
+  <!-- KCL 残差曲线贴底在 1e-16 附近（远低于 1e-9 参考线） -->
+  <polyline points="80,364 160,352 240,347 320,344 400,342 480,340 560,339 640,338 720,338 800,337 880,337 960,336 1040,336 1120,335 1200,335"
+            fill="none" stroke="#7a5ea8" stroke-width="1.5"/>
+  <text x="1010" y="326" font-size="10" fill="#7a5ea8">KCL 残差（100 点）</text>
+
+  <!-- 误差表 -->
+  <text x="16" y="410" font-size="15" font-weight="600" fill="#1d1b18">内置误差表 · 列序与列宽（总宽 1248 px）</text>
+  <text x="16" y="430" font-size="11" fill="#6b665c">口径：表头三行说明（步长 / 积分方法 / τ 阈值）固定可见；12 行数据行高 28 px；相对误差 &gt; 0.1% 的整行底色标红并在表末累加失败计数。</text>
+
+  <rect x="16" y="444" width="1248" height="60" fill="#f5f2ea" stroke="#c9c5bb"/>
+  <text x="28" y="464" font-size="11" fill="#1d1b18">步长 dt = 2.5 µs（固定步长，每 24 步记一个采样点）</text>
+  <text x="28" y="480" font-size="11" fill="#1d1b18">积分方法：梯形法（可切后向欧拉，观测阶 2.0 / 1.0）</text>
+  <text x="28" y="496" font-size="11" fill="#1d1b18">τ 误差阈值：0.1%（拟合相对误差 ≤ 1×10⁻³ 判为通过）</text>
+
+  <!-- 列宽：电阻 160 / 电容 160 / 电感 160 / 闭式 τ 240 / 拟合 τ 240 / 相对误差 288 -->
+  <g font-size="11" fill="#1d1b18">
+    <rect x="16" y="504" width="1248" height="30" fill="#ece8dc" stroke="#c9c5bb"/>
+    <text x="28" y="524">电阻(Ω)</text><text x="188" y="524">电容(µF)</text><text x="348" y="524">电感(mH)</text>
+    <text x="508" y="524">闭式时间常数(ms)</text><text x="748" y="524">拟合时间常数(ms)</text><text x="988" y="524">相对误差</text>
+  </g>
+  <g font-size="11" fill="#1d1b18">
+    <line x1="16" y1="534" x2="1264" y2="534" stroke="#c9c5bb"/><line x1="16" y1="562" x2="1264" y2="562" stroke="#e6e2d8"/>
+    <text x="28" y="552">150</text><text x="188" y="552">0.470</text><text x="348" y="552">0</text>
+    <text x="508" y="552">0.0705</text><text x="748" y="552">0.0705</text><text x="988" y="552">0.035%</text>
+    <line x1="16" y1="590" x2="1264" y2="590" stroke="#e6e2d8"/>
+    <text x="28" y="580">600</text><text x="188" y="580">0.470</text><text x="348" y="580">0</text>
+    <text x="508" y="580">0.2820</text><text x="748" y="580">0.2820</text><text x="988" y="580">0.033%</text>
+  </g>
+  <!-- 超阈行标红示例 -->
+  <rect x="16" y="590" width="1248" height="28" fill="#f7dcd4" stroke="#c0392b"/>
+  <g font-size="11" fill="#8c2d1c">
+    <text x="28" y="608">1800</text><text x="188" y="608">1.000</text><text x="348" y="608">0</text>
+    <text x="508" y="608">1.8000</text><text x="748" y="608">1.8023</text><text x="988" y="608">0.128% ✗ 超阈</text>
+  </g>
+  <text x="1028" y="674" font-size="12" font-weight="700" fill="#1d1b18">失败计数：1</text>
+  <text x="16" y="674" font-size="11" fill="#6b665c">注：上表末行「超阈标红」仅作画法示例；随包实测 12 行相对误差区间 3.276×10⁻⁴ ~ 3.479×10⁻⁴，失败计数为 0（见 03_reference/baseline/circuit_baseline.json 的 sweep 组）。</text>
+</svg>

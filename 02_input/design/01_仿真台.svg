@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif">
+  <title>13583 参考视觉稿 01 · 仿真台（1280×800）</title>
+  <desc>口径稿：标注尺寸、字号、线宽与位数，不做视觉修辞。左侧参数面板 320 px，右侧主画布 960×540（16:9）。</desc>
+  <rect x="0" y="0" width="1280" height="800" fill="#fbfaf6"/>
+  <rect x="0" y="0" width="320" height="800" fill="#ffffff" stroke="#c9c5bb" stroke-width="1"/>
+  <text x="16" y="28" font-size="14" font-weight="600" fill="#1d1b18">参数面板 · 宽 320 px</text>
+  <text x="16" y="48" font-size="11" fill="#6b665c">（口径：四条滑块纵向等距 12 px，右侧贴读数，3 位有效数字）</text>
+
+  <!-- 四条滑块：y 间距 12 -->
+  <g>
+    <text x="16" y="80" font-size="12" fill="#1d1b18">电阻 R</text>
+    <rect x="16" y="88" width="240" height="4" rx="2" fill="#d8d3c8"/>
+    <rect x="16" y="88" width="96" height="4" rx="2" fill="#2f6f4f"/>
+    <circle cx="112" cy="90" r="6" fill="#2f6f4f"/>
+    <text x="264" y="94" font-size="12" fill="#1d1b18">1000 Ω</text>
+
+    <text x="16" y="120" font-size="12" fill="#1d1b18">电容 C</text>
+    <rect x="16" y="128" width="240" height="4" rx="2" fill="#d8d3c8"/>
+    <rect x="16" y="128" width="128" height="4" rx="2" fill="#2f6f4f"/>
+    <circle cx="144" cy="130" r="6" fill="#2f6f4f"/>
+    <text x="264" y="134" font-size="12" fill="#1d1b18">1.0 µF</text>
+
+    <text x="16" y="160" font-size="12" fill="#1d1b18">电感 L</text>
+    <rect x="16" y="168" width="240" height="4" rx="2" fill="#d8d3c8"/>
+    <circle cx="18" cy="170" r="6" fill="#2f6f4f"/>
+    <text x="264" y="174" font-size="12" fill="#1d1b18">0 mH</text>
+
+    <text x="16" y="200" font-size="12" fill="#1d1b18">源电压 V</text>
+    <rect x="16" y="208" width="240" height="4" rx="2" fill="#d8d3c8"/>
+    <rect x="16" y="208" width="80" height="4" rx="2" fill="#2f6f4f"/>
+    <circle cx="96" cy="210" r="6" fill="#2f6f4f"/>
+    <text x="264" y="214" font-size="12" fill="#1d1b18">5.0 V</text>
+  </g>
+
+  <text x="16" y="248" font-size="11" fill="#6b665c">预设：RC 充电 / RL 启动 / RLC 欠阻尼振荡（三个按钮，等宽）</text>
+  <g fill="none" stroke="#c9c5bb" stroke-width="1">
+    <rect x="16" y="256" width="94" height="28" rx="4"/>
+    <rect x="118" y="256" width="94" height="28" rx="4"/>
+    <rect x="220" y="256" width="86" height="28" rx="4"/>
+  </g>
+  <text x="34" y="275" font-size="11" fill="#1d1b18">RC 充电</text>
+  <text x="136" y="275" font-size="11" fill="#1d1b18">RL 启动</text>
+  <text x="234" y="275" font-size="11" fill="#1d1b18">RLC 振荡</text>
+
+  <line x1="16" y1="300" x2="304" y2="300" stroke="#e6e2d8"/>
+  <text x="16" y="322" font-size="12" font-weight="600" fill="#1d1b18">读数（3 位有效数字）</text>
+  <text x="16" y="344" font-size="11" fill="#6b665c">τ</text><text x="264" y="344" font-size="12" fill="#1d1b18">1.000 ms</text>
+  <text x="16" y="364" font-size="11" fill="#6b665c">V_ss</text><text x="264" y="364" font-size="12" fill="#1d1b18">5.000 V</text>
+  <text x="16" y="384" font-size="11" fill="#6b665c">63.2% 阈值</text><text x="252" y="384" font-size="12" fill="#1d1b18">3.160 V</text>
+  <text x="16" y="404" font-size="11" fill="#6b665c">i(0+)</text><text x="264" y="404" font-size="12" fill="#1d1b18">5.000 mA</text>
+  <text x="16" y="424" font-size="11" fill="#6b665c">KCL 残差</text><text x="264" y="424" font-size="12" fill="#1d1b18">6.73e-16 A</text>
+  <text x="16" y="444" font-size="11" fill="#6b665c">Mp / tp</text><text x="264" y="444" font-size="12" fill="#1d1b18">— / —</text>
+
+  <line x1="16" y1="470" x2="304" y2="470" stroke="#e6e2d8"/>
+  <text x="16" y="492" font-size="12" font-weight="600" fill="#1d1b18">闭式对照（三列：闭式 / 数值 / 相对误差）</text>
+  <g font-size="11" fill="#1d1b18">
+    <text x="16" y="516">τ</text><text x="108" y="516">1.000 ms</text><text x="196" y="516">1.000 ms</text><text x="268" y="516">0.00%</text>
+    <text x="16" y="536">v(6 ms)</text><text x="96" y="536">4.9975 V</text><text x="188" y="536">4.9975 V</text><text x="268" y="536">0.00%</text>
+    <text x="16" y="556">v(0)</text><text x="96" y="556">0.0000 V</text><text x="188" y="556">0.0000 V</text><text x="268" y="556">0.00%</text>
+  </g>
+  <text x="16" y="580" font-size="11" fill="#6b665c">公式区：τ = R·C ；v_C(t) = V·(1 − exp(−t/τ)) ；i(t) = (V/R)·exp(−t/τ)</text>
+
+  <line x1="16" y1="600" x2="304" y2="600" stroke="#e6e2d8"/>
+  <text x="16" y="622" font-size="12" font-weight="600" fill="#1d1b18">网表区（元件符号与节点编号）</text>
+  <g fill="none" stroke="#1d1b18" stroke-width="1.5">
+    <path d="M60 690 H84 M84 690 l6 -8 v16 l6 -16 v16 l6 -8 H132"/>
+    <rect x="132" y="680" width="14" height="20"/>
+    <path d="M132 690 H120 M120 690 V660 H60"/>
+    <circle cx="190" cy="690" r="3" fill="#1d1b18"/>
+  </g>
+  <text x="60" y="712" font-size="10" fill="#6b665c">节点 1</text>
+  <text x="186" y="712" font-size="10" fill="#6b665c">节点 2</text>
+  <text x="60" y="734" font-size="10" fill="#6b665c">V_s 5 V · R 1000 Ω · C 1.0 µF · L 0 mH</text>
+
+  <!-- 右侧主画布 960×540 @ (320,0) -->
+  <rect x="320" y="0" width="960" height="540" fill="#ffffff" stroke="#c9c5bb" stroke-width="1"/>
+  <text x="336" y="24" font-size="11" fill="#6b665c">主画布 960×540（16:9）· 横轴 0–6 ms · 纵轴 0–6 V · 12×6 网格（0.5 ms × 1 V）· 原点左下</text>
+  <g>
+    <!-- 绘图区 800×460，原点 (400,480) -->
+    <rect x="400" y="20" width="840" height="460" fill="#fffefb" stroke="#e6e2d8"/>
+    <g stroke="#eae6dc" stroke-width="1">
+      <line x1="470" y1="20" x2="470" y2="480"/><line x1="540" y1="20" x2="540" y2="480"/><line x1="610" y1="20" x2="610" y2="480"/>
+      <line x1="680" y1="20" x2="680" y2="480"/><line x1="750" y1="20" x2="750" y2="480"/><line x1="820" y1="20" x2="820" y2="480"/>
+      <line x1="890" y1="20" x2="890" y2="480"/><line x1="960" y1="20" x2="960" y2="480"/><line x1="1030" y1="20" x2="1030" y2="480"/>
+      <line x1="1100" y1="20" x2="1100" y2="480"/><line x1="1170" y1="20" x2="1170" y2="480"/>
+      <line x1="400" y1="403" x2="1240" y2="403"/><line x1="400" y1="327" x2="1240" y2="327"/>
+      <line x1="400" y1="250" x2="1240" y2="250"/><line x1="400" y1="173" x2="1240" y2="173"/>
+      <line x1="400" y1="97" x2="1240" y2="97"/><line x1="400" y1="20" x2="1240" y2="20"/>
+    </g>
+    <line x1="400" y1="480" x2="1240" y2="480" stroke="#1d1b18" stroke-width="1.5"/>
+    <line x1="400" y1="20" x2="400" y2="480" stroke="#1d1b18" stroke-width="1.5"/>
+    <!-- 零电平线 -->
+    <line x1="400" y1="480" x2="1240" y2="480" stroke="#8a8478" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="330" y="484" font-size="10" fill="#6b665c">v=0</text>
+    <!-- 63.2% 阈值横线 3.160 V → y = 480 - 3.160*(460/6) -->
+    <line x1="400" y1="238" x2="1240" y2="238" stroke="#b4532a" stroke-width="1" stroke-dasharray="6 4"/>
+    <text x="408" y="232" font-size="10" fill="#b4532a">63.2% 阈值 3.160 V</text>
+    <!-- 已走段 2 px 实线：0→1ms -->
+    <path d="M400 480 L470 373 L540 293 L610 250" fill="none" stroke="#2f6f4f" stroke-width="2"/>
+    <!-- 未走段虚线 -->
+    <path d="M610 250 L680 229 L750 229 L820 229 L890 229 L960 229 L1030 229 L1100 229 L1170 229 L1240 229"
+          fill="none" stroke="#2f6f4f" stroke-width="2" stroke-dasharray="7 5"/>
+    <!-- τ 交点标记 6 px 圆点 @ (610,250) -->
+    <circle cx="610" cy="250" r="3" fill="#b4532a" stroke="#ffffff" stroke-width="1"/>
+    <text x="620" y="266" font-size="11" fill="#b4532a">τ = 1.000 ms</text>
+    <text x="620" y="282" font-size="10" fill="#6b665c">v = 3.160 V</text>
+  </g>
+
+  <!-- 下方：KCL 残差区 960×180 @ (320,540) -->
+  <rect x="320" y="540" width="960" height="180" fill="#ffffff" stroke="#c9c5bb" stroke-width="1"/>
+  <text x="336" y="562" font-size="11" fill="#6b665c">KCL 残差曲线 · 纵轴对数 10⁻¹⁸…10⁻⁸ A · 1×10⁻⁹ A 参考线 · 点数 = 采样点数 100</text>
+  <g>
+    <rect x="400" y="570" width="840" height="130" fill="#fffefb" stroke="#e6e2d8"/>
+    <g stroke="#eae6dc" stroke-width="1">
+      <line x1="400" y1="635" x2="1240" y2="635"/>
+      <line x1="400" y1="609" x2="1240" y2="609"/><line x1="400" y1="661" x2="1240" y2="661"/>
+      <line x1="400" y1="583" x2="1240" y2="583"/><line x1="400" y1="687" x2="1240" y2="687"/>
+    </g>
+    <line x1="400" y1="635" x2="1240" y2="635" stroke="#b4532a" stroke-width="1" stroke-dasharray="6 4"/>
+    <text x="336" y="639" font-size="10" fill="#b4532a">1e-9 A</text>
+    <polyline points="400,690 410,692 420,689 430,691 440,690 450,693 460,690 470,691 480,689 490,692 500,690 510,691 520,690 530,692 540,689 550,691 560,690 570,692 580,690 590,691 600,689 610,692 620,690 630,691 640,690 650,692 660,689 670,691 680,690 690,692 700,689 710,691 720,690 730,692 740,689 750,691 760,690 770,692 780,689 790,691 800,690 810,692 820,689 830,691 840,690 850,692 860,689 870,691 880,690 890,692 900,689 910,691 920,690 930,692 940,689 950,691 960,690 970,692 980,689 990,691 1000,690 1010,692 1020,689 1030,691 1040,690 1050,692 1060,689 1070,691 1080,690 1090,692 1100,689 1110,691 1120,690 1130,692 1140,689 1150,691 1160,690 1170,692 1180,689 1190,691 1200,690 1210,692 1220,689 1230,691 1240,690"
+              fill="none" stroke="#2f6f4f" stroke-width="1.5"/>
+  </g>
+
+  <!-- 底部误差表 1280×80 -->
+  <rect x="0" y="720" width="1280" height="80" fill="#ffffff" stroke="#c9c5bb" stroke-width="1"/>
+  <text x="16" y="740" font-size="11" fill="#6b665c">内置误差表（12 行，列序：电阻 Ω / 电容 µF / 电感 mH / 闭式 τ ms / 拟合 τ ms / 相对误差；阈值 0.1%；表末失败计数位）</text>
+  <g font-size="10" fill="#1d1b18">
+    <text x="16" y="760">150 Ω</text><text x="120" y="760">0.470 µF</text><text x="220" y="760">0 mH</text>
+    <text x="320" y="760">0.0705 ms</text><text x="430" y="760">0.0705 ms</text><text x="560" y="760">0.035%</text>
+    <text x="1120" y="760">失败计数：</text><text x="1190" y="760" font-weight="700">0</text>
+  </g>
+</svg>

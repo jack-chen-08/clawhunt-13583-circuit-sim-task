@@ -1,0 +1,34 @@
+13583 题包一键复跑 · 目录 /tmp/verify_13583
+HOME=/home/ubuntuuser（Playwright 浏览器缓存取自 /home/ubuntuuser/.cache/ms-playwright）
+
+① 构建参考成品（vite build）
+dist/assets/main-BNWaWMjC.css   5.82 kB │ gzip:  1.79 kB
+dist/assets/main-5lchbIyc.js   46.09 kB │ gzip: 17.00 kB
+✓ built in 432ms
+
+② 可复算校验（scripts/determinism_check.py）
+13583 题包 · 可复算校验（2026-12-27 00:53:08）
+==============================================================================
+[PASS] C1     种子重跑一致（gen_inputs.py --verify）：RESULT: PASS
+[PASS] C2     素材指纹与文档一致
+[PASS] C3     授权原句两处逐字一致：05_license=True 01_requirement=True
+[PASS] C4     基线逐键复算（oracle.py --check）：RESULT: PASS
+[PASS] C5     rubric 与需求映射机械检查：rubric=RESULT: PASS 映射=RESULT: PASS
+[PASS] C6     三张参考稿自洽（无外链、有 viewBox 与系统字体栈）：3 张 svg 
+[PASS] C7     七目录无空、素材行数 13/13/101
+==============================================================================
+指纹清单：evidence/sha256sums.txt（177 个文件）
+RESULT: PASS
+
+③ 18 条 Playwright 用例（--project=main）
+
+[1A[2K[15/18] [main] › visual.spec.ts:12:3 › V1 参数面板与画布布局（1280×800） › V1 面板 320 px、画布 960×540、四条滑块纵向等距 12 px、无横向滚动条
+[1A[2K[16/18] [main] › visual.spec.ts:55:3 › V3 波形与 τ 标记 › V3 已走段 2 px 实线、未走段虚线、63.2% 阈值横线、交点 6 px 圆点并贴 τ 读数
+[1A[2K[17/18] [main] › visual.spec.ts:120:3 › V4 KCL 残差曲线 › V4 对数纵轴 10⁻¹⁸…10⁻⁸、10⁻⁹ A 参考线同屏、点数等于采样点数 100
+[1A[2K[18/18] [main] › visual.spec.ts:156:3 › V5 768 宽度排布 › V5 面板堆到画布上方、滑块两列排布、无横向滚动条
+[1A[2K  18 passed (38.6s)
+
+④ 复算一遍用例计数
+指纹清单：evidence/sha256sums.txt（177 个文件）
+
+RESULT: PASS
